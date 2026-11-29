@@ -10,15 +10,12 @@ USE DiscordPart1;
 GO
 -- SSMS vẫn gửi batch sau khi batch trước lỗi. Chỉ khởi tạo khi kết nối vừa
 -- tạo CSDL trong chính lần chạy này (dấu phiên được đặt ở batch đầu).
--- Phần thân được thực hiện trong một giao dịch.
-SET XACT_ABORT ON;
+-- Khởi tạo chạy tuần tự, không dùng transaction. Nếu lỗi giữa chừng, xóa DiscordPart1 rồi chạy lại.
 IF ISNULL(TRY_CONVERT(int,SESSION_CONTEXT(N'DiscordLabNew')),0) <> 1 OR DB_NAME() <> N'DiscordPart1'
     THROW 51000, N'Dừng khởi tạo vì phiên này chưa tạo đúng CSDL mới.', 1;
 EXEC sys.sp_set_session_context @key=N'DiscordLabNew', @value=NULL;
 IF EXISTS (SELECT 1 FROM sys.configurations WHERE name=N'nested triggers' AND value_in_use=0)
     THROW 51000, N'Bài thực hành dùng cấu hình nested triggers = 1 của SQL Server.', 1;
-BEGIN TRY
-BEGIN TRANSACTION;
 
 CREATE TABLE dbo.AppUser (
     UserID int PRIMARY KEY,
@@ -161,7 +158,7 @@ CREATE TABLE dbo.CustomEmoji (
     PRIMARY KEY (ServerID, EmojiNo)
 );
 
--- EXEC tạo trigger trong batch riêng nhưng vẫn thuộc giao dịch khởi tạo.
+-- EXEC tạo trigger trong batch riêng vì CREATE TRIGGER phải đứng đầu batch.
 EXEC(N'CREATE TRIGGER dbo.ChannelIntegrity ON dbo.Channel AFTER INSERT, UPDATE, DELETE AS
 BEGIN
     SET NOCOUNT ON;
@@ -304,10 +301,3 @@ BEGIN
     SELECT TOP (1) @cycle=1 FROM Walk WHERE Cyclic=1 OPTION (MAXRECURSION 0);
     IF @cycle=1 THROW 51006, N''Chuỗi trả lời có chu trình.'', 1;
 END');
-
-COMMIT TRANSACTION;
-END TRY
-BEGIN CATCH
-    IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;
-    THROW;
-END CATCH;
