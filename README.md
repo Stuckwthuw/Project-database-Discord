@@ -4,8 +4,8 @@
 
 ## Nội dung bài nộp
 
-1. **Thiết kế khái niệm.** [Sơ đồ Chen editable](Chen_ERD.drawio) và [bản xem PNG](Chen_ERD.drawio.png).
-2. **Chuyển sang quan hệ.** [Mô hình quan hệ editable](Relational_Model.drawio), [ánh xạ thực thể, liên kết, PK, AK và FK](relational_model.md) và [bản xem nhanh](Relational_Schema.svg). Tài liệu ánh xạ liệt kê từng FK ghép theo đúng thứ tự cột.
+1. **Thiết kế khái niệm.** [Sơ đồ Chen](Chen_ERD.drawio.png).
+2. **Chuyển sang quan hệ.** [Relational model](Relational_Model.png), [ánh xạ thực thể, liên kết, PK, AK và FK](relational_model.md) và [bản xem dạng SVG](Relational_Schema.svg). Tài liệu ánh xạ liệt kê từng FK ghép theo đúng thứ tự cột.
 3. **Cài đặt trong SQL Server.** [project.sql](project.sql) tạo cơ sở dữ liệu DiscordPart1, 19 bảng, các khóa và trigger.
 4. **Nạp dữ liệu.** [insert_data.sql](insert_data.sql) nạp dữ liệu vào đủ 19 bảng. Có 6 tài khoản, 2 server, 7 lượt tham gia, 11 kênh, 8 tin nhắn và 5 lượt thả cảm xúc.
 5. **Khai thác dữ liệu.** [queries.sql](queries.sql) gồm 12 câu hỏi và truy vấn tương ứng.
