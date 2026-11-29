@@ -1,43 +1,47 @@
-# Chuẩn hóa đến 3NF
+# Chuẩn hóa relational model Discord
 
-Phân tích 19 quan hệ sau khi ánh xạ ERD. X → Y nghĩa là trong mọi trạng thái dữ liệu hợp lệ, hai dòng trùng X sẽ trùng Y. Khóa được xét theo ngữ nghĩa của bài, gồm cả khóa chính và khóa ứng viên khác. Mã kênh, vai trò, emoji, tin và tệp có phạm vi như mô hình quan hệ. Không giả định nickname, tên tệp hay tên người trên nền tảng ngoài là định danh toàn hệ thống.
+Phân tích đúng 19 quan hệ trong ảnh [Relational_Model.png](Relational_Model.png) và triển khai trong [project.sql](project.sql). `Joins` và `HoldsRole` là các quan hệ M:N; `ConnectedAccounts` lưu thuộc tính đa trị của User. Cả ba đều có trong relational model và được triển khai đúng một lần. SQL không tạo thêm bảng ngoài 19 quan hệ này.
 
-## Ba bước trên dữ liệu Discord
+`K → A` nghĩa là khóa K xác định các thuộc tính A trong mọi dữ liệu hợp lệ. Các mã cục bộ trong mô hình dùng khóa ghép với khóa của chủ sở hữu.
 
-**1NF.** Nếu User lưu `ConnectedAccounts = "GitHub:an-dev, Steam:an-play"` thì một ô chứa nhiều cặp. Phân rã thành AppUser và UserConnection; dữ liệu minh họa cho An có hai dòng liên kết. Các cột Body và Bio là từng giá trị văn bản.
+## Từ ERD sang các quan hệ trong mô hình
 
-**2NF.** Xét bảng nháp MembershipDraft(ServerID, UserID, ServerName, UserName, Nickname, JoinedAt, MemberStatus), khóa (ServerID, UserID). ServerID → ServerName và UserID → UserName là hai phụ thuộc bộ phận. Tách thông tin server sang DiscordServer và tên tài khoản sang AppUser. Ba thuộc tính của Joins ở lại ServerMember vì cần cả hai mã. Kết quả tránh sửa tên An ở nhiều dòng khi tài khoản đổi tên.
+- **1NF:** Mỗi ô chứa một giá trị. Một người có hai tài khoản ngoài được lưu thành hai dòng riêng trong `ConnectedAccounts`, không ghép thành chuỗi trong một ô.
+- **2NF:** Với mỗi quan hệ có khóa ghép, thuộc tính không khóa phụ thuộc vào toàn bộ khóa. Ví dụ `RoleName`, `Color` và `PermissionDescription` phụ thuộc vào cả (`ServerID`, `RoleNo`); `Nickname`, `JoinedAt` và `MemberStatus` phụ thuộc vào cả (`ServerID`, `UserID`) trong `Joins`.
+- **3NF:** Thông tin mô tả User, Server, Role, Channel, Message và ReactionType được lưu tại quan hệ tương ứng. Các bảng quan hệ chỉ lưu định danh tham gia cùng thuộc tính của chính quan hệ đó; chúng không lặp lại tên user/server/role để tra cứu.
 
-**3NF.** Giả sử InvitationDraft(InviteCode, ServerID, ServerName, CreatorID, CreatedAt, ExpiresAt, MaxUses) có khóa duy nhất InviteCode. Bảng ở 2NF nhưng có InviteCode → ServerID → ServerName. Tách ServerName về DiscordServer và giữ ServerID trong Invitation. Đổi tên server chỉ cần cập nhật một dòng; có thể tạo server trước lời mời đầu tiên và xóa lời mời cuối mà vẫn còn thông tin server. Hai ví dụ phân rã nối lại trên khóa của bảng được tham chiếu nên giữ được thông tin.
+## Kiểm tra từng quan hệ
 
-## Kiểm tra theo từng quan hệ
-
-Trong bảng, K → A là cách viết gọn các phụ thuộc từ cả khóa K đến nhóm thuộc tính A. Với bảng chỉ có thuộc tính khóa, cột phụ thuộc ghi “chỉ gồm khóa”. Đối với khóa ứng viên bổ sung trong relational_model.md, từng khóa đó cũng xác định toàn bộ dòng.
-
-| Bảng | PK (K) | Thuộc tính còn lại do K xác định | Căn cứ |
+| Quan hệ | PK | Thuộc tính không khóa và phụ thuộc | Nhận xét chuẩn hóa |
 |---|---|---|---|
-| AppUser | UserID | UserName, Email, PasswordHash, CreatedAt, AccountStatus | Tên đăng nhập và email đi cùng một tài khoản. Thiết kế giữ cặp này làm khóa ứng viên bổ sung. |
-| UserProfile | ProfileID | UserID, Bio, AvatarURL | UserID duy nhất và bắt buộc, nên cũng xác định ProfileID, Bio và AvatarURL. |
-| UserConnection | UserID, Platform, ExternalUserName | Chỉ gồm khóa | Bảng chỉ gồm các thành phần khóa. Một người có thể dùng nhiều nền tảng. |
-| DiscordServer | ServerID | ServerName, CreatedAt, Description, OwnerID | Tên cùng thời điểm tạo là khóa ứng viên bổ sung. OwnerID chỉ tham chiếu người dùng. |
-| ServerMember | ServerID, UserID | Nickname, JoinedAt, MemberStatus | Nickname, thời điểm tham gia và trạng thái thay đổi theo từng cặp người–server. |
-| ServerRole | ServerID, RoleNo | RoleName, Color, PermissionDescription | RoleNo là mã cục bộ. Cùng số vai trò có thể mang tên và quyền khác nhau ở server khác. |
-| MemberRole | ServerID, UserID, RoleNo | Chỉ gồm khóa | Bảng chỉ gồm các thành phần khóa. Tên vai trò được tra ở ServerRole. |
-| Channel | ServerID, ChannelNo | ChannelName, CreatedAt, DisplayPosition, Kind, ParentNo | ChannelNo cục bộ trong server. ParentNo, Kind và vị trí mô tả một kênh. Tổ hợp server, tên và thời điểm tạo cũng là khóa ứng viên. |
-| CategoryChannel | ServerID, ChannelNo | Chỉ gồm khóa | Quan hệ chỉ gồm khóa kế thừa. Sự hiện diện của dòng biểu thị một kênh danh mục. |
-| MessageChannel | ServerID, ChannelNo | Chỉ gồm khóa | Supertype trung gian cho TextChannel và AnnouncementChannel; chỉ các channel loại T hoặc A có dòng tương ứng. |
-| TextChannel | ServerID, ChannelNo | SlowModeSeconds | SlowModeSeconds mô tả đúng một kênh văn bản. |
-| VoiceChannel | ServerID, ChannelNo | UserLimit, Bitrate | UserLimit và Bitrate có thể khác nhau giữa các kênh thoại. |
-| AnnouncementChannel | ServerID, ChannelNo | AllowFollow | AllowFollow là thiết lập của riêng từng kênh thông báo. |
-| ChatMessage | ServerID, ChannelNo, MessageNo | AuthorID, Body, SentAt, IsEdited, ReplyToNo | MessageNo cục bộ trong kênh. AuthorID tham chiếu thành viên; nickname được tra tại ServerMember. |
-| Attachment | ServerID, ChannelNo, MessageNo, FileNo | FileName, StoragePath, FileType | FileNo cục bộ trong tin. Hai tin có thể cùng đính kèm tệp số 1 với tên và loại khác nhau. |
-| ReactionType | Code | Chỉ gồm khóa | Danh mục chỉ có khóa Code. |
-| Reaction | ServerID, ChannelNo, MessageNo, UserID, Code | ReactedAt | ReactedAt mô tả một lượt của đúng người, đúng tin và đúng loại cảm xúc. |
-| Invitation | InviteCode | ServerID, CreatorID, CreatedAt, ExpiresAt, MaxUses | InviteCode xác định server, người tạo và thời hạn. Tên server và nickname được tra từ các bảng có thẩm quyền. |
-| CustomEmoji | ServerID, EmojiNo | EmojiName, ImagePath, CreatedAt | EmojiNo chỉ duy nhất trong một server; ảnh và tên thuộc về từng emoji cụ thể. |
+| `User` | `UserID` | `UserName`, `Email`, `PasswordHash`, `CreatedAt`, `AccountStatus` | Các thuộc tính tài khoản phụ thuộc vào UserID. |
+| `UserProfile` | `ProfileID` | `UserID`, `Bio`, `AvatarURL`; `UserID` cũng là khóa ứng viên do UNIQUE | Một profile thuộc đúng một user; user có tối đa một profile. |
+| `ConnectedAccounts` | (`UserID`, `Platform`, `ExternalUserName`) | Không có thuộc tính ngoài khóa | Một dòng là một tài khoản ngoài cụ thể của một user. |
+| `Server` | `ServerID` | `ServerName`, `CreatedAt`, `Description`, `OwnerID` | Không sao chép tên hoặc mô tả user sang Server. |
+| `Joins` | (`ServerID`, `UserID`) | `Nickname`, `JoinedAt`, `MemberStatus` | Thuộc tính membership phụ thuộc vào toàn bộ cặp server-user. |
+| `Role` | (`ServerID`, `RoleNo`) | `RoleName`, `Color`, `PermissionDescription` | RoleNo có phạm vi trong server; ServerID là một phần khóa. |
+| `HoldsRole` | (`ServerID`, `UserID`, `RoleNo`) | Không có thuộc tính ngoài khóa | Mỗi dòng gắn một role của server cho một user đã tham gia server đó. |
+| `CustomEmoji` | (`ServerID`, `EmojiNo`) | `EmojiName`, `ImagePath`, `CreatedAt` | EmojiNo có phạm vi trong server. |
+| `Channel` | (`ServerID`, `ChannelNo`) | `ChannelName`, `CreatedAt`, `DisplayPosition`, `Kind`, `ParentNo` | ChannelNo có phạm vi trong server; ParentNo là FK tùy chọn trong cùng server. |
+| `CategoryChannel` | (`ServerID`, `ChannelNo`) | Không có thuộc tính ngoài khóa | Khóa kế thừa từ Channel; đánh dấu loại Category. |
+| `MessageChannel` | (`ServerID`, `ChannelNo`) | Không có thuộc tính ngoài khóa | Khóa kế thừa từ Channel; cha chung cho Text và Announcement. |
+| `TextChannel` | (`ServerID`, `ChannelNo`) | `SlowModeSeconds` | Thuộc tính phụ thuộc vào khóa subtype của channel. |
+| `AnnouncementChannel` | (`ServerID`, `ChannelNo`) | `AllowFollow` | Thuộc tính phụ thuộc vào khóa subtype của channel. |
+| `VoiceChannel` | (`ServerID`, `ChannelNo`) | `UserLimit`, `Bitrate` | Thuộc tính phụ thuộc vào khóa subtype của channel. |
+| `Message` | (`ServerID`, `ChannelNo`, `MessageNo`) | `SenderID`, `Body`, `SentAt`, `IsEdited`, `ParentMessageNo` | MessageNo có phạm vi trong channel; parent nullable và thuộc cùng channel. |
+| `Attachment` | (`ServerID`, `ChannelNo`, `MessageNo`, `FileNo`) | `FileName`, `StoragePath`, `FileType` | FileNo có phạm vi trong message. |
+| `ReactionType` | `Code` | Không có thuộc tính ngoài khóa | Danh mục các loại reaction. |
+| `ReactsWith` | (`ServerID`, `ChannelNo`, `MessageNo`, `UserID`, `Code`) | `ReactedAt` | Lượt reaction được xác định bởi đúng message, user và code. |
+| `Invitation` | `InviteCode` | `ServerID`, `UserID`, `CreatedAt`, `ExpiresAt`, `MaxUses` | InviteCode xác định một lời mời và các thuộc tính của nó. |
 
-**Kết luận.** Theo những phụ thuộc nghiệp vụ đã nêu, các thuộc tính ngoài khóa phụ thuộc đầy đủ vào từng khóa ứng viên. Không có phụ thuộc bắc cầu qua một thuộc tính ngoài khóa dẫn đến một thuộc tính ngoài khóa khác. Cả 19 quan hệ đạt 3NF, đồng thời đạt 1NF và 2NF. Phân cấp ISA và tính hợp lệ của thành viên là các ràng buộc ngữ nghĩa riêng, được kiểm tra bằng FK và trigger. Nếu thay đổi phạm vi định danh (chẳng hạn MessageNo trở thành duy nhất toàn hệ thống), cần xác định lại khóa và kiểm tra lại kết luận.
+Với các phụ thuộc nghiệp vụ đã nêu, những thuộc tính không khóa ở mỗi quan hệ phụ thuộc đầy đủ vào khóa; không có phụ thuộc bắc cầu giữa các thuộc tính không khóa. Do đó, 19 quan hệ đạt 3NF. Các quan hệ chỉ chứa khóa không có phụ thuộc hàm không tầm thường. Các phụ thuộc còn lại có vế trái là khóa chính hoặc khóa ứng viên (`UserProfile.UserID`), nên theo các giả định này các quan hệ cũng đạt BCNF.
 
-## Đối chiếu thêm với BCNF trong repo mẫu
+## Điều chỉnh để bản SQL khớp ERD và giữ chuẩn hóa
 
-Với mọi phụ thuộc hàm không tầm thường X → A, 3NF yêu cầu X là siêu khóa hoặc A thuộc ít nhất một khóa ứng viên. BCNF yêu cầu X luôn là siêu khóa. Trong tập phụ thuộc đã xác định ở trên, mỗi vế trái của phụ thuộc không tầm thường là một khóa ứng viên hoặc chứa một khóa ứng viên. Chẳng hạn, cả ProfileID và UserID đều là khóa trong UserProfile. Ở Reaction, bộ (ServerID, ChannelNo, MessageNo, UserID, Code) xác định ReactedAt. Chỉ biết người và tin vẫn có thể nhận hai thời điểm khác nhau vì người đó dùng hai loại cảm xúc. Theo các giả định này, cả 19 quan hệ cũng thỏa BCNF. Kết luận dựa trên quy tắc áp dụng cho mọi dữ liệu hợp lệ, kể cả khi hai cột tình cờ có cùng giá trị trong bộ dữ liệu mẫu.
+- Ảnh được giữ nguyên theo yêu cầu. Trong ảnh, `ProfileID` xuất hiện như FK ở `Role`, còn `UserProfile` thiếu `UserID`. Quan hệ này không khớp với `Has profile` trong ERD; SQL bỏ `Role.ProfileID`, thêm `UserProfile.UserID` làm FK UNIQUE tới `User`.
+- `ConnectedAccounts` lưu nhiều tài khoản cho một User, nên PK phải gồm (`UserID`, `Platform`, `ExternalUserName`). Chỉ dùng UserID làm PK sẽ không lưu được nhiều tài khoản cho cùng user.
+- `ParentCategorySVID` và `ParentCategoryCNNO` trong ảnh được triển khai bằng `ServerID` hiện có cùng `ParentNo`; như vậy vẫn tạo FK ghép tới Category trong cùng server mà không lặp ServerID.
+- Khóa cha của Message được hiển thị đủ ba thành phần trong ảnh. Vì quy tắc yêu cầu reply cùng channel, SQL lưu `ParentMessageNo`; `ServerID` và `ChannelNo` hiện tại hoàn tất FK ghép tự tham chiếu. Lưu lại bản sao của hai cột khóa sẽ tạo phụ thuộc bộ phận và không cần thiết.
+- Bỏ các UNIQUE cho (`UserName`, `Email`), (`ServerName`, `CreatedAt`) và (`ServerID`, `ChannelName`, `CreatedAt`) vì ảnh không đánh dấu các tổ hợp đó là khóa.
+
+`project.sql`, `insert_data.sql` và `queries.sql` dùng đúng 19 tên quan hệ ở trên. Trigger chỉ áp dụng các ràng buộc nghiệp vụ và subtype; trigger không tạo thêm bảng.

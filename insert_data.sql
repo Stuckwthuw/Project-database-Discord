@@ -5,11 +5,11 @@ USE DiscordPart1;
 GO
 IF DB_NAME() <> N'DiscordPart1' THROW 51101, N'Sai cơ sở dữ liệu.', 1;
 BEGIN TRY
-    IF EXISTS (SELECT 1 FROM dbo.AppUser WHERE UserID BETWEEN 1 AND 6)
+    IF EXISTS (SELECT 1 FROM dbo.[User] WHERE UserID BETWEEN 1 AND 6)
         THROW 51102, N'Mã người dùng mẫu đã tồn tại. Bộ dữ liệu chỉ cần nạp một lần.', 1;
 
     -- Các giá trị PasswordHash là dữ liệu giả dùng riêng cho bài CSDL.
-    INSERT dbo.AppUser (UserID,UserName,Email,PasswordHash,CreatedAt,AccountStatus) VALUES
+    INSERT dbo.[User] (UserID,UserName,Email,PasswordHash,CreatedAt,AccountStatus) VALUES
       (1,N'an',N'an@example.test','demo-an','2026-11-01T08:00:00',N'Active'),
       (2,N'binh',N'binh@example.test','demo-binh','2026-11-01T08:05:00',N'Active'),
       (3,N'chi',N'chi@example.test','demo-chi','2026-11-02T10:00:00',N'Active'),
@@ -19,24 +19,24 @@ BEGIN TRY
     INSERT dbo.UserProfile (ProfileID,UserID,Bio,AvatarURL) VALUES
       (101,1,N'Học thiết kế cơ sở dữ liệu.',N'/avatars/an.png'),
       (102,2,N'Trợ giảng SQL.',NULL),(103,3,N'Quản lý CLB Game.',N'/avatars/chi.png');
-    INSERT dbo.UserConnection (UserID,Platform,ExternalUserName) VALUES
+    INSERT dbo.ConnectedAccounts (UserID,Platform,ExternalUserName) VALUES
       (1,N'GitHub',N'an-dev'),(1,N'Steam',N'an-play'),(2,N'GitHub',N'binh-sql'),
       (3,N'Twitch',N'chi-live'),(4,N'Steam',N'duy-game');
 
     -- Trigger tạo hai tư cách thành viên chủ sở hữu và kênh #chung số 1 ở mỗi server.
-    INSERT dbo.DiscordServer (ServerID,ServerName,CreatedAt,Description,OwnerID) VALUES
+    INSERT dbo.[Server] (ServerID,ServerName,CreatedAt,Description,OwnerID) VALUES
       (10,N'Lớp CSDL','2026-11-10T08:00:00',N'Thảo luận bài tập SQL',1),
       (20,N'CLB Game','2026-11-10T09:00:00',N'Hẹn lịch chơi cùng nhau',3);
-    INSERT dbo.ServerMember (ServerID,UserID,Nickname,JoinedAt,MemberStatus) VALUES
+    INSERT dbo.Joins (ServerID,UserID,Nickname,JoinedAt,MemberStatus) VALUES
       (10,2,N'Bình SQL','2026-11-10T09:00:00',N'Active'),
       (10,3,N'Chi học SQL','2026-11-11T09:00:00',N'Active'),
       (10,5,N'Linh','2026-11-11T11:00:00',N'Active'),
       (20,2,N'Bình Gaming','2026-11-12T09:00:00',N'Active'),
       (20,4,N'Duy','2026-11-12T10:00:00',N'Active');
-    INSERT dbo.ServerRole (ServerID,RoleNo,RoleName,Color,PermissionDescription) VALUES
+    INSERT dbo.[Role] (ServerID,RoleNo,RoleName,Color,PermissionDescription) VALUES
       (10,1,N'Trợ giảng','#198571',N'Hướng dẫn làm bài'),(10,2,N'Điều hành','#755AA1',N'Điều hành thảo luận'),
       (20,1,N'Đội trưởng','#395FA1',N'Tổ chức đội');
-    INSERT dbo.MemberRole (ServerID,UserID,RoleNo) VALUES
+    INSERT dbo.HoldsRole (ServerID,UserID,RoleNo) VALUES
       (10,2,1),(10,2,2),(10,1,2),(20,4,1);
 
     INSERT dbo.Channel (ServerID,ChannelNo,ChannelName,CreatedAt,DisplayPosition,Kind,ParentNo) VALUES
@@ -55,27 +55,27 @@ BEGIN TRY
     UPDATE dbo.VoiceChannel SET UserLimit=12, Bitrate=96000 WHERE ServerID=10 AND ChannelNo=5;
     UPDATE dbo.AnnouncementChannel SET AllowFollow=1 WHERE ServerID=10 AND ChannelNo=7;
 
-    INSERT dbo.ChatMessage (ServerID,ChannelNo,MessageNo,AuthorID,Body,SentAt,IsEdited,ReplyToNo) VALUES
+    INSERT dbo.[Message] (ServerID,ChannelNo,MessageNo,SenderID,Body,SentAt,IsEdited,ParentMessageNo) VALUES
       (10,4,1,1,N'Khóa của thành viên gồm những cột nào?','2026-11-24T08:00:00',0,NULL),
       (10,7,1,1,N'Nộp bài thực hành trước thứ Sáu.','2026-11-24T09:00:00',1,NULL),
       (10,1,1,3,N'Chào cả lớp!','2026-11-24T09:05:00',0,NULL),
       (20,3,1,4,N'Tối thứ Sáu đội mình tập nhé?','2026-11-24T18:00:00',0,NULL);
-    INSERT dbo.ChatMessage (ServerID,ChannelNo,MessageNo,AuthorID,Body,SentAt,IsEdited,ReplyToNo) VALUES
+    INSERT dbo.[Message] (ServerID,ChannelNo,MessageNo,SenderID,Body,SentAt,IsEdited,ParentMessageNo) VALUES
       (10,4,2,2,N'Dùng ServerID và UserID.','2026-11-24T08:02:00',0,1),
       (10,4,3,3,N'Mình gửi hai hình minh họa.','2026-11-24T08:03:00',0,1),
       (20,3,2,2,N'Mình tham gia.','2026-11-24T18:02:00',0,1);
-    INSERT dbo.ChatMessage (ServerID,ChannelNo,MessageNo,AuthorID,Body,SentAt,IsEdited,ReplyToNo) VALUES
+    INSERT dbo.[Message] (ServerID,ChannelNo,MessageNo,SenderID,Body,SentAt,IsEdited,ParentMessageNo) VALUES
       (10,4,4,1,N'Mình hiểu rồi, cảm ơn Bình!','2026-11-24T08:05:00',0,2);
     INSERT dbo.Attachment (ServerID,ChannelNo,MessageNo,FileNo,FileName,StoragePath,FileType) VALUES
       (10,4,3,1,N'chen.png',N'/files/chen.png',N'image/png'),
       (10,4,3,2,N'keys.pdf',N'/files/keys.pdf',N'application/pdf'),
       (10,7,1,1,N'yeu-cau.pdf',N'/files/yeu-cau.pdf',N'application/pdf');
     INSERT dbo.ReactionType (Code) VALUES (N'👍'),(N'❤️'),(N'🎉');
-    INSERT dbo.Reaction (ServerID,ChannelNo,MessageNo,UserID,Code,ReactedAt) VALUES
+    INSERT dbo.ReactsWith (ServerID,ChannelNo,MessageNo,UserID,Code,ReactedAt) VALUES
       (10,4,2,1,N'👍','2026-11-24T08:06:00'),(10,4,2,1,N'❤️','2026-11-24T08:06:10'),
       (10,4,2,3,N'👍','2026-11-24T08:07:00'),(10,4,3,2,N'🎉','2026-11-24T08:08:00'),
       (20,3,1,3,N'👍','2026-11-24T18:05:00');
-    INSERT dbo.Invitation (InviteCode,ServerID,CreatorID,CreatedAt,ExpiresAt,MaxUses) VALUES
+    INSERT dbo.Invitation (InviteCode,ServerID,UserID,CreatedAt,ExpiresAt,MaxUses) VALUES
       ('SQL-LAB',10,2,'2026-11-24T08:00:00','2026-12-01T08:00:00',10),
       ('SQL-OLD',10,1,'2026-11-10T08:00:00','2026-11-15T08:00:00',5),
       ('GAME-NIGHT',20,4,'2026-11-24T10:00:00','2026-11-30T10:00:00',8);

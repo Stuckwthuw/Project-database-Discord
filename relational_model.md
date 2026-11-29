@@ -1,77 +1,71 @@
-# Mô hình quan hệ Discord
+# Relational model Discord
 
-Các sơ đồ nguồn editable là [Chen_ERD.drawio](Chen_ERD.drawio) và [Relational_Model.drawio](Relational_Model.drawio). Tệp [Relational_Schema.svg](Relational_Schema.svg) là bản xem nhanh. PK là khóa chính; AK là khóa ứng viên khác được khai báo bằng `UNIQUE`; FK là khóa ngoại. Tên bảng dưới đây khớp với `project.sql`.
+Relational model bạn gửi được giữ nguyên trong ảnh [Relational_Model.png](Relational_Model.png). Bản [Relational_Schema.svg](Relational_Schema.svg) từ trước được giữ nguyên. Tài liệu này ghi rõ cách triển khai 19 quan hệ đó trong SQL Server.
 
-## Các quan hệ
+Tên bảng trong ảnh được dùng làm tên SQL: `User`, `Server`, `Role`, `Message`, `Joins`, `HoldsRole`, `ConnectedAccounts` và `ReactsWith`. `Joins`, `HoldsRole` và `ConnectedAccounts` thuộc relational model: hai bảng đầu biểu diễn các quan hệ M:N; bảng cuối lưu thuộc tính đa trị của User.
 
-| Quan hệ | PK | AK | Thuộc tính khác |
+## 19 quan hệ, khóa và thuộc tính
+
+| Quan hệ | PK | Thuộc tính khác |
+|---|---|---|
+| `User` | `UserID` | `UserName`, `Email`, `PasswordHash`, `CreatedAt`, `AccountStatus` |
+| `UserProfile` | `ProfileID` | `UserID` (FK, UNIQUE), `Bio`, `AvatarURL` |
+| `ConnectedAccounts` | (`UserID`, `Platform`, `ExternalUserName`) | — |
+| `Server` | `ServerID` | `ServerName`, `CreatedAt`, `Description`, `OwnerID` (FK) |
+| `Joins` | (`ServerID`, `UserID`) | `Nickname`, `JoinedAt`, `MemberStatus` |
+| `Role` | (`ServerID`, `RoleNo`) | `RoleName`, `Color`, `PermissionDescription` |
+| `HoldsRole` | (`ServerID`, `UserID`, `RoleNo`) | — |
+| `CustomEmoji` | (`ServerID`, `EmojiNo`) | `EmojiName`, `ImagePath`, `CreatedAt` |
+| `Channel` | (`ServerID`, `ChannelNo`) | `ChannelName`, `CreatedAt`, `DisplayPosition`, `Kind`, `ParentNo` (nullable FK) |
+| `CategoryChannel` | (`ServerID`, `ChannelNo`) | — |
+| `MessageChannel` | (`ServerID`, `ChannelNo`) | — |
+| `TextChannel` | (`ServerID`, `ChannelNo`) | `SlowModeSeconds` |
+| `AnnouncementChannel` | (`ServerID`, `ChannelNo`) | `AllowFollow` |
+| `VoiceChannel` | (`ServerID`, `ChannelNo`) | `UserLimit`, `Bitrate` |
+| `Message` | (`ServerID`, `ChannelNo`, `MessageNo`) | `SenderID`, `Body`, `SentAt`, `IsEdited`, `ParentMessageNo` (nullable) |
+| `Attachment` | (`ServerID`, `ChannelNo`, `MessageNo`, `FileNo`) | `FileName`, `StoragePath`, `FileType` |
+| `ReactionType` | `Code` | — |
+| `ReactsWith` | (`ServerID`, `ChannelNo`, `MessageNo`, `UserID`, `Code`) | `ReactedAt` |
+| `Invitation` | `InviteCode` | `ServerID`, `UserID`, `CreatedAt`, `ExpiresAt`, `MaxUses` |
+
+## Khóa ngoại
+
+| Bảng nguồn | Cột FK | Bảng đích | Cột đích |
 |---|---|---|---|
-| `AppUser` | `UserID` | (`UserName`, `Email`) | `UserName`, `Email`, `PasswordHash`, `CreatedAt`, `AccountStatus` |
-| `UserProfile` | `ProfileID` | `UserID` | `Bio`, `AvatarURL` |
-| `UserConnection` | (`UserID`, `Platform`, `ExternalUserName`) | — | — |
-| `DiscordServer` | `ServerID` | (`ServerName`, `CreatedAt`) | `ServerName`, `CreatedAt`, `Description`, `OwnerID` |
-| `ServerMember` | (`ServerID`, `UserID`) | — | `Nickname`, `JoinedAt`, `MemberStatus` |
-| `ServerRole` | (`ServerID`, `RoleNo`) | — | `RoleName`, `Color`, `PermissionDescription` |
-| `MemberRole` | (`ServerID`, `UserID`, `RoleNo`) | — | — |
-| `Channel` | (`ServerID`, `ChannelNo`) | (`ServerID`, `ChannelName`, `CreatedAt`) | `ChannelName`, `CreatedAt`, `DisplayPosition`, `Kind`, `ParentNo` |
-| `CategoryChannel` | (`ServerID`, `ChannelNo`) | — | — |
-| `MessageChannel` | (`ServerID`, `ChannelNo`) | — | — |
-| `TextChannel` | (`ServerID`, `ChannelNo`) | — | `SlowModeSeconds` |
-| `VoiceChannel` | (`ServerID`, `ChannelNo`) | — | `UserLimit`, `Bitrate` |
-| `AnnouncementChannel` | (`ServerID`, `ChannelNo`) | — | `AllowFollow` |
-| `ChatMessage` | (`ServerID`, `ChannelNo`, `MessageNo`) | — | `AuthorID`, `Body`, `SentAt`, `IsEdited`, `ReplyToNo` |
-| `Attachment` | (`ServerID`, `ChannelNo`, `MessageNo`, `FileNo`) | — | `FileName`, `StoragePath`, `FileType` |
-| `ReactionType` | `Code` | — | — |
-| `Reaction` | (`ServerID`, `ChannelNo`, `MessageNo`, `UserID`, `Code`) | — | `ReactedAt` |
-| `Invitation` | `InviteCode` | — | `ServerID`, `CreatorID`, `CreatedAt`, `ExpiresAt`, `MaxUses` |
-| `CustomEmoji` | (`ServerID`, `EmojiNo`) | — | `EmojiName`, `ImagePath`, `CreatedAt` |
-
-## Ánh xạ ERD sang bảng
-
-- **Thực thể yếu:** `ServerRole` của `Server` dùng PK (`ServerID`, `RoleNo`); `CustomEmoji` dùng (`ServerID`, `EmojiNo`); `Channel` dùng (`ServerID`, `ChannelNo`); `ChatMessage` dùng khóa channel cộng `MessageNo`; `Attachment` dùng khóa message cộng `FileNo`. Mã cục bộ là khóa bộ phận trong ERD; khi vào relational model, nó nằm trong PK ghép với khóa của chủ sở hữu.
-- **Hồ sơ 1:1 tùy chọn:** `UserProfile.UserID` là FK `NOT NULL UNIQUE` tới `AppUser`. Mỗi profile thuộc đúng một user; user có thể chưa có profile.
-- **1:N:** `OwnerID` ở `DiscordServer`; `ServerID` ở các bảng con `ServerRole`, `CustomEmoji`, `Channel`; khóa channel được lưu trong `ChatMessage`. `ChatMessage` trỏ tới `MessageChannel` để chỉ Text/Announcement channel nhận message.
-- **M:N:** `Joins` thành `ServerMember` với PK (`ServerID`, `UserID`) và các thuộc tính `Nickname`, `JoinedAt`, `MemberStatus`. `Holds role` thành `MemberRole` với PK gồm cả `ServerID`, `UserID`, `RoleNo`; hai FK ghép lần lượt kiểm tra thành viên trong đúng server và role thuộc đúng server.
-- **Thuộc tính đa trị phức hợp:** các tài khoản ngoài của một user thành các dòng trong `UserConnection`, với PK (`UserID`, `Platform`, `ExternalUserName`).
-- **Quan hệ bậc ba:** `Reacts with` thành `Reaction`. PK gồm toàn bộ ba bên tham gia: khóa message (`ServerID`, `ChannelNo`, `MessageNo`), `UserID`, `Code`. Ba cột của message tạo một FK ghép duy nhất tới `ChatMessage`; `UserID` tham chiếu tư cách thành viên trong server; `Code` tham chiếu `ReactionType`.
-- **Đệ quy Groups:** `Channel.ParentNo` nullable cùng `ServerID` tạo FK ghép (`ServerID`, `ParentNo`) tới `CategoryChannel(ServerID, ChannelNo)`. FK ghép bảo đảm cùng server và chỉ category làm cha. `CHECK` buộc category có `ParentNo = NULL`; channel thường có thể chưa thuộc category nào.
-- **Đệ quy Replies to:** trong ERD, khóa của message cha là (`ParentServerID`, `ParentChannelNo`, `ParentMessageNo`) và trỏ về toàn bộ PK của `ChatMessage`. Vì project quy định reply ở cùng channel, SQL dùng dạng gọn tương đương: `ReplyToNo` cùng `ServerID`, `ChannelNo` hiện tại tạo FK (`ServerID`, `ChannelNo`, `ReplyToNo`) tới `ChatMessage(ServerID, ChannelNo, MessageNo)`. `ReplyToNo = NULL` nghĩa là message không phải reply.
-- **ISA channel:** `Channel` có bốn loại rời nhau: Category, Text, Voice, Announcement. `MessageChannel` là supertype trung gian của Text và Announcement; `CategoryChannel`, `VoiceChannel`, `MessageChannel` kế thừa PK/FK (`ServerID`, `ChannelNo`) từ `Channel`; `TextChannel` và `AnnouncementChannel` kế thừa cùng khóa từ `MessageChannel`. Trigger tạo loại con đúng với `Kind` và ngăn ghi sai loại.
-
-## Danh mục khóa ngoại
-
-| Bảng nguồn | Cột FK | Bảng đích | Cột được tham chiếu |
-|---|---|---|---|
-| `UserProfile` | `UserID` | `AppUser` | `UserID` |
-| `UserConnection` | `UserID` | `AppUser` | `UserID` |
-| `DiscordServer` | `OwnerID` | `AppUser` | `UserID` |
-| `ServerMember` | `ServerID` | `DiscordServer` | `ServerID` |
-| `ServerMember` | `UserID` | `AppUser` | `UserID` |
-| `ServerRole` | `ServerID` | `DiscordServer` | `ServerID` |
-| `MemberRole` | (`ServerID`, `UserID`) | `ServerMember` | (`ServerID`, `UserID`) |
-| `MemberRole` | (`ServerID`, `RoleNo`) | `ServerRole` | (`ServerID`, `RoleNo`) |
-| `Channel` | `ServerID` | `DiscordServer` | `ServerID` |
+| `UserProfile` | `UserID` | `User` | `UserID` |
+| `ConnectedAccounts` | `UserID` | `User` | `UserID` |
+| `Server` | `OwnerID` | `User` | `UserID` |
+| `Joins` | `ServerID` | `Server` | `ServerID` |
+| `Joins` | `UserID` | `User` | `UserID` |
+| `Role` | `ServerID` | `Server` | `ServerID` |
+| `HoldsRole` | (`ServerID`, `UserID`) | `Joins` | (`ServerID`, `UserID`) |
+| `HoldsRole` | (`ServerID`, `RoleNo`) | `Role` | (`ServerID`, `RoleNo`) |
+| `CustomEmoji` | `ServerID` | `Server` | `ServerID` |
+| `Channel` | `ServerID` | `Server` | `ServerID` |
 | `Channel` | (`ServerID`, `ParentNo`) | `CategoryChannel` | (`ServerID`, `ChannelNo`) |
 | `CategoryChannel` | (`ServerID`, `ChannelNo`) | `Channel` | (`ServerID`, `ChannelNo`) |
 | `MessageChannel` | (`ServerID`, `ChannelNo`) | `Channel` | (`ServerID`, `ChannelNo`) |
 | `TextChannel` | (`ServerID`, `ChannelNo`) | `MessageChannel` | (`ServerID`, `ChannelNo`) |
 | `AnnouncementChannel` | (`ServerID`, `ChannelNo`) | `MessageChannel` | (`ServerID`, `ChannelNo`) |
 | `VoiceChannel` | (`ServerID`, `ChannelNo`) | `Channel` | (`ServerID`, `ChannelNo`) |
-| `ChatMessage` | (`ServerID`, `ChannelNo`) | `MessageChannel` | (`ServerID`, `ChannelNo`) |
-| `ChatMessage` | (`ServerID`, `AuthorID`) | `ServerMember` | (`ServerID`, `UserID`) |
-| `ChatMessage` | (`ServerID`, `ChannelNo`, `ReplyToNo`) | `ChatMessage` | (`ServerID`, `ChannelNo`, `MessageNo`) |
-| `Attachment` | (`ServerID`, `ChannelNo`, `MessageNo`) | `ChatMessage` | (`ServerID`, `ChannelNo`, `MessageNo`) |
-| `Reaction` | `Code` | `ReactionType` | `Code` |
-| `Reaction` | (`ServerID`, `ChannelNo`, `MessageNo`) | `ChatMessage` | (`ServerID`, `ChannelNo`, `MessageNo`) |
-| `Reaction` | (`ServerID`, `UserID`) | `ServerMember` | (`ServerID`, `UserID`) |
-| `Invitation` | (`ServerID`, `CreatorID`) | `ServerMember` | (`ServerID`, `UserID`) |
-| `CustomEmoji` | `ServerID` | `DiscordServer` | `ServerID` |
+| `Message` | (`ServerID`, `ChannelNo`) | `MessageChannel` | (`ServerID`, `ChannelNo`) |
+| `Message` | (`ServerID`, `SenderID`) | `Joins` | (`ServerID`, `UserID`) |
+| `Message` | (`ServerID`, `ChannelNo`, `ParentMessageNo`) | `Message` | (`ServerID`, `ChannelNo`, `MessageNo`) |
+| `Attachment` | (`ServerID`, `ChannelNo`, `MessageNo`) | `Message` | (`ServerID`, `ChannelNo`, `MessageNo`) |
+| `ReactsWith` | `Code` | `ReactionType` | `Code` |
+| `ReactsWith` | (`ServerID`, `ChannelNo`, `MessageNo`) | `Message` | (`ServerID`, `ChannelNo`, `MessageNo`) |
+| `ReactsWith` | (`ServerID`, `UserID`) | `Joins` | (`ServerID`, `UserID`) |
+| `Invitation` | (`ServerID`, `UserID`) | `Joins` | (`ServerID`, `UserID`) |
 
-## Các ràng buộc nghiệp vụ được kiểm tra trong SQL
+## Mapping notes and corrections needed in the submitted image
 
-- `Channel.ParentNo` tham chiếu `CategoryChannel`, vì thế chỉ category có thể làm cha và cha cùng server. `CK_Channel_CategoryHasNoParent` buộc category không có cha. Trigger `ChannelIntegrity` ngăn chu trình trong cấu trúc nhóm.
-- `ChatMessage` chỉ tham chiếu `MessageChannel`; bảng này chỉ chứa Text/Announcement channel. FK và trigger cùng ngăn Category/Voice nhận message.
-- `ServerMember`, `MemberRole`, `ChatMessage`, `Reaction` và `Invitation` dùng FK ghép để bảo đảm người gửi, người phản ứng, người tạo lời mời và người giữ role thuộc đúng server.
-- `ServerDefaults` tự thêm owner vào `ServerMember`; `KeepOwnerMember` bảo đảm owner vẫn là thành viên.
-- Trigger ngăn chu trình trong chuỗi reply.
+- `Joins` is the M:N relationship between User and Server and stores its relationship attributes. The SQL does not add another membership table.
+- `HoldsRole` is the relationship among a Server membership and a Role. Its three key columns are also foreign keys through the two composite references listed above.
+- `ConnectedAccounts` maps the multi-valued external-account attribute. Each account is a separate row, so the key is (`UserID`, `Platform`, `ExternalUserName`). Underlining only `UserID`, as the image appears to do, would allow only one account row per user and would make the other account values non-identifying.
+- The uploaded image shows `ProfileID` as an extra FK in `Role` and omits `UserID` from `UserProfile`. That does not match the Chen ERD's one-to-one `Has profile` relationship. SQL removes `Role.ProfileID` and puts `UserID` as a `UNIQUE` FK in `UserProfile`.
+- The image shows `ParentCategorySVID` and `ParentCategoryCNNO`. In SQL, the existing `ServerID` plus nullable `ParentNo` form the same composite FK to a category in that server. Duplicating the parent server key would repeat the current row's `ServerID`.
+- The image shows the parent message key as server, channel, and message number. Since the rule requires replies to stay in the same channel, SQL stores only nullable `ParentMessageNo`; current `ServerID` and `ChannelNo` complete the self-referencing FK. This keeps the rule while avoiding duplicate key columns.
+- `MessageChannel` is already present in the image. It is the shared parent relation for Text and Announcement channels; it is not an extra relation added outside the model.
+- PKs use only the identifiers marked as keys in the relational model (plus the required composite key for the multi-valued `ConnectedAccounts`). The SQL does not add candidate-key constraints for username/email, server name/date, or channel name/date.
 
+SQL constraints also enforce that owners, message senders, invitation creators, and users adding reactions belong to the corresponding server; only Category channels can be parents; and only Text/Announcement channels can contain messages.

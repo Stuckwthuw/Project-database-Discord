@@ -17,62 +17,60 @@ EXEC sys.sp_set_session_context @key=N'DiscordLabNew', @value=NULL;
 IF EXISTS (SELECT 1 FROM sys.configurations WHERE name=N'nested triggers' AND value_in_use=0)
     THROW 51000, N'Bài thực hành dùng cấu hình nested triggers = 1 của SQL Server.', 1;
 
-CREATE TABLE dbo.AppUser (
+CREATE TABLE dbo.[User] (
     UserID int PRIMARY KEY,
     UserName nvarchar(80) NOT NULL,
     Email nvarchar(254) NOT NULL,
     PasswordHash varchar(512) NOT NULL,
     CreatedAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
-    AccountStatus nvarchar(30) NOT NULL,
-    CONSTRAINT UQ_AppUser_Identity UNIQUE (UserName, Email)
+    AccountStatus nvarchar(30) NOT NULL
 );
 CREATE TABLE dbo.UserProfile (
     ProfileID int PRIMARY KEY,
-    UserID int NOT NULL REFERENCES dbo.AppUser(UserID),
+    UserID int NOT NULL REFERENCES dbo.[User](UserID),
     Bio nvarchar(1000) NULL,
     AvatarURL nvarchar(2048) NULL,
     UNIQUE (UserID)
 );
-CREATE TABLE dbo.UserConnection (
-    UserID int NOT NULL REFERENCES dbo.AppUser(UserID),
+CREATE TABLE dbo.ConnectedAccounts (
+    UserID int NOT NULL REFERENCES dbo.[User](UserID),
     Platform nvarchar(60) NOT NULL,
     ExternalUserName nvarchar(100) NOT NULL,
     PRIMARY KEY (UserID, Platform, ExternalUserName)
 );
-CREATE TABLE dbo.DiscordServer (
+CREATE TABLE dbo.[Server] (
     ServerID int PRIMARY KEY,
     ServerName nvarchar(100) NOT NULL,
     CreatedAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
     Description nvarchar(1000) NULL,
-    OwnerID int NOT NULL REFERENCES dbo.AppUser(UserID),
-    UNIQUE (ServerName, CreatedAt)
+    OwnerID int NOT NULL REFERENCES dbo.[User](UserID)
 );
-CREATE TABLE dbo.ServerMember (
-    ServerID int NOT NULL REFERENCES dbo.DiscordServer(ServerID),
-    UserID int NOT NULL REFERENCES dbo.AppUser(UserID),
+CREATE TABLE dbo.Joins (
+    ServerID int NOT NULL REFERENCES dbo.[Server](ServerID),
+    UserID int NOT NULL REFERENCES dbo.[User](UserID),
     Nickname nvarchar(100) NOT NULL,
     JoinedAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
     MemberStatus nvarchar(30) NOT NULL,
     PRIMARY KEY (ServerID, UserID)
 );
-CREATE TABLE dbo.ServerRole (
-    ServerID int NOT NULL REFERENCES dbo.DiscordServer(ServerID),
+CREATE TABLE dbo.[Role] (
+    ServerID int NOT NULL REFERENCES dbo.[Server](ServerID),
     RoleNo int NOT NULL,
     RoleName nvarchar(100) NOT NULL,
     Color char(7) NOT NULL,
     PermissionDescription nvarchar(1000) NULL,
     PRIMARY KEY (ServerID, RoleNo)
 );
-CREATE TABLE dbo.MemberRole (
+CREATE TABLE dbo.HoldsRole (
     ServerID int NOT NULL, UserID int NOT NULL, RoleNo int NOT NULL,
     PRIMARY KEY (ServerID, UserID, RoleNo),
-    FOREIGN KEY (ServerID, UserID) REFERENCES dbo.ServerMember(ServerID, UserID),
-    FOREIGN KEY (ServerID, RoleNo) REFERENCES dbo.ServerRole(ServerID, RoleNo)
+    FOREIGN KEY (ServerID, UserID) REFERENCES dbo.Joins(ServerID, UserID),
+    FOREIGN KEY (ServerID, RoleNo) REFERENCES dbo.[Role](ServerID, RoleNo)
 );
 -- Số thứ tự của kênh là cục bộ trong server. C, T, V, A lần lượt là
 -- danh mục, văn bản, thoại, thông báo.
 CREATE TABLE dbo.Channel (
-    ServerID int NOT NULL REFERENCES dbo.DiscordServer(ServerID),
+    ServerID int NOT NULL REFERENCES dbo.[Server](ServerID),
     ChannelNo int NOT NULL,
     ChannelName nvarchar(100) NOT NULL,
     CreatedAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
@@ -80,7 +78,6 @@ CREATE TABLE dbo.Channel (
     Kind char(1) NOT NULL CHECK (Kind IN ('C','T','V','A')),
     ParentNo int NULL,
     PRIMARY KEY (ServerID, ChannelNo),
-    UNIQUE (ServerID, ChannelName, CreatedAt),
     CHECK (ParentNo IS NULL OR ParentNo <> ChannelNo),
     CONSTRAINT CK_Channel_CategoryHasNoParent CHECK (Kind <> 'C' OR ParentNo IS NULL)
 );
@@ -121,45 +118,45 @@ CREATE TABLE dbo.AnnouncementChannel (
 ALTER TABLE dbo.Channel ADD FOREIGN KEY (ServerID, ParentNo)
     REFERENCES dbo.CategoryChannel(ServerID, ChannelNo);
 
-CREATE TABLE dbo.ChatMessage (
+CREATE TABLE dbo.[Message] (
     ServerID int NOT NULL, ChannelNo int NOT NULL, MessageNo int NOT NULL,
-    AuthorID int NOT NULL, Body nvarchar(max) NOT NULL,
+    SenderID int NOT NULL, Body nvarchar(max) NOT NULL,
     SentAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
-    IsEdited bit NOT NULL DEFAULT 0, ReplyToNo int NULL,
+    IsEdited bit NOT NULL DEFAULT 0, ParentMessageNo int NULL,
     PRIMARY KEY (ServerID, ChannelNo, MessageNo),
     FOREIGN KEY (ServerID, ChannelNo) REFERENCES dbo.MessageChannel(ServerID, ChannelNo),
-    FOREIGN KEY (ServerID, AuthorID) REFERENCES dbo.ServerMember(ServerID, UserID),
-    FOREIGN KEY (ServerID, ChannelNo, ReplyToNo)
-        REFERENCES dbo.ChatMessage(ServerID, ChannelNo, MessageNo),
-    CHECK (ReplyToNo IS NULL OR ReplyToNo <> MessageNo)
+    FOREIGN KEY (ServerID, SenderID) REFERENCES dbo.Joins(ServerID, UserID),
+    FOREIGN KEY (ServerID, ChannelNo, ParentMessageNo)
+        REFERENCES dbo.[Message](ServerID, ChannelNo, MessageNo),
+    CHECK (ParentMessageNo IS NULL OR ParentMessageNo <> MessageNo)
 );
 CREATE TABLE dbo.Attachment (
     ServerID int NOT NULL, ChannelNo int NOT NULL, MessageNo int NOT NULL, FileNo int NOT NULL,
     FileName nvarchar(255) NOT NULL, StoragePath nvarchar(2048) NOT NULL, FileType nvarchar(100) NOT NULL,
     PRIMARY KEY (ServerID, ChannelNo, MessageNo, FileNo),
-    FOREIGN KEY (ServerID, ChannelNo, MessageNo) REFERENCES dbo.ChatMessage(ServerID, ChannelNo, MessageNo)
+    FOREIGN KEY (ServerID, ChannelNo, MessageNo) REFERENCES dbo.[Message](ServerID, ChannelNo, MessageNo)
 );
 CREATE TABLE dbo.ReactionType (
     Code nvarchar(80) COLLATE Latin1_General_100_BIN2 NOT NULL PRIMARY KEY
 );
-CREATE TABLE dbo.Reaction (
+CREATE TABLE dbo.ReactsWith (
     ServerID int NOT NULL, ChannelNo int NOT NULL, MessageNo int NOT NULL, UserID int NOT NULL,
     Code nvarchar(80) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES dbo.ReactionType(Code),
     ReactedAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
     PRIMARY KEY (ServerID, ChannelNo, MessageNo, UserID, Code),
-    FOREIGN KEY (ServerID, ChannelNo, MessageNo) REFERENCES dbo.ChatMessage(ServerID, ChannelNo, MessageNo),
-    FOREIGN KEY (ServerID, UserID) REFERENCES dbo.ServerMember(ServerID, UserID)
+    FOREIGN KEY (ServerID, ChannelNo, MessageNo) REFERENCES dbo.[Message](ServerID, ChannelNo, MessageNo),
+    FOREIGN KEY (ServerID, UserID) REFERENCES dbo.Joins(ServerID, UserID)
 );
 CREATE TABLE dbo.Invitation (
     InviteCode varchar(64) PRIMARY KEY,
-    ServerID int NOT NULL, CreatorID int NOT NULL,
+    ServerID int NOT NULL, UserID int NOT NULL,
     CreatedAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
     ExpiresAt datetime2(7) NOT NULL, MaxUses int NOT NULL CHECK (MaxUses > 0),
     CHECK (ExpiresAt > CreatedAt),
-    FOREIGN KEY (ServerID, CreatorID) REFERENCES dbo.ServerMember(ServerID, UserID)
+    FOREIGN KEY (ServerID, UserID) REFERENCES dbo.Joins(ServerID, UserID)
 );
 CREATE TABLE dbo.CustomEmoji (
-    ServerID int NOT NULL REFERENCES dbo.DiscordServer(ServerID), EmojiNo int NOT NULL,
+    ServerID int NOT NULL REFERENCES dbo.[Server](ServerID), EmojiNo int NOT NULL,
     EmojiName nvarchar(80) NOT NULL, ImagePath nvarchar(2048) NOT NULL,
     CreatedAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
     PRIMARY KEY (ServerID, EmojiNo)
@@ -276,49 +273,49 @@ BEGIN
         THROW 51003, N''Kênh cha phải có một dòng chuyên biệt.'', 1;
 END');
 
-EXEC(N'CREATE TRIGGER dbo.ServerDefaults ON dbo.DiscordServer AFTER INSERT, UPDATE AS
+EXEC(N'CREATE TRIGGER dbo.ServerDefaults ON dbo.[Server] AFTER INSERT, UPDATE AS
 BEGIN
     SET NOCOUNT ON;
-    INSERT dbo.ServerMember (ServerID,UserID,Nickname,JoinedAt,MemberStatus)
+    INSERT dbo.Joins (ServerID,UserID,Nickname,JoinedAt,MemberStatus)
         SELECT i.ServerID,i.OwnerID,u.UserName,
                CASE WHEN d.ServerID IS NULL THEN i.CreatedAt ELSE SYSDATETIME() END,N''Active''
-        FROM inserted i JOIN dbo.AppUser u ON i.OwnerID=u.UserID
+        FROM inserted i JOIN dbo.[User] u ON i.OwnerID=u.UserID
         LEFT JOIN deleted d ON d.ServerID=i.ServerID
-        WHERE NOT EXISTS (SELECT 1 FROM dbo.ServerMember m WITH (UPDLOCK,HOLDLOCK)
+        WHERE NOT EXISTS (SELECT 1 FROM dbo.Joins m WITH (UPDLOCK,HOLDLOCK)
                           WHERE m.ServerID=i.ServerID AND m.UserID=i.OwnerID);
     INSERT dbo.Channel (ServerID,ChannelNo,ChannelName,CreatedAt,DisplayPosition,Kind)
         SELECT i.ServerID,1,N''chung'',i.CreatedAt,0,''T'' FROM inserted i
         WHERE NOT EXISTS (SELECT 1 FROM deleted d WHERE d.ServerID=i.ServerID);
 END');
-EXEC(N'CREATE TRIGGER dbo.KeepOwnerMember ON dbo.ServerMember AFTER DELETE, UPDATE AS
+EXEC(N'CREATE TRIGGER dbo.KeepOwnerInJoins ON dbo.Joins AFTER DELETE, UPDATE AS
 BEGIN
     SET NOCOUNT ON;
     IF EXISTS (
-        SELECT 1 FROM deleted d JOIN dbo.DiscordServer c WITH (UPDLOCK,HOLDLOCK)
+        SELECT 1 FROM deleted d JOIN dbo.[Server] c WITH (UPDLOCK,HOLDLOCK)
             ON c.ServerID=d.ServerID AND c.OwnerID=d.UserID
-        WHERE NOT EXISTS (SELECT 1 FROM dbo.ServerMember m WITH (UPDLOCK,HOLDLOCK)
+        WHERE NOT EXISTS (SELECT 1 FROM dbo.Joins m WITH (UPDLOCK,HOLDLOCK)
                           WHERE m.ServerID=d.ServerID AND m.UserID=d.UserID)
     ) THROW 51004, N''Chủ sở hữu phải là thành viên của server.'', 1;
 END');
 
-EXEC(N'CREATE TRIGGER dbo.MessageIntegrity ON dbo.ChatMessage AFTER INSERT, UPDATE AS
+EXEC(N'CREATE TRIGGER dbo.MessageIntegrity ON dbo.[Message] AFTER INSERT, UPDATE AS
 BEGIN
     SET NOCOUNT ON;
     IF EXISTS (
         SELECT 1 FROM inserted i JOIN dbo.Channel c ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo
         WHERE c.Kind NOT IN (''T'',''A'')
     ) THROW 51005, N''Chỉ kênh văn bản và kênh thông báo nhận tin nhắn.'', 1;
-    IF NOT EXISTS (SELECT 1 FROM inserted WHERE ReplyToNo IS NOT NULL) RETURN;
+    IF NOT EXISTS (SELECT 1 FROM inserted WHERE ParentMessageNo IS NOT NULL) RETURN;
     DECLARE @cycle bit = 0;
     ;WITH Walk AS (
-        SELECT ServerID, ChannelNo, ReplyToNo,
+        SELECT ServerID, ChannelNo, ParentMessageNo,
                CAST(CONCAT(''/'',MessageNo,''/'') AS varchar(max)) AS Seen, 0 AS Cyclic
-        FROM inserted WHERE ReplyToNo IS NOT NULL
+        FROM inserted WHERE ParentMessageNo IS NOT NULL
         UNION ALL
-        SELECT w.ServerID, w.ChannelNo, m.ReplyToNo, CAST(CONCAT(w.Seen,m.MessageNo,''/'') AS varchar(max)),
+        SELECT w.ServerID, w.ChannelNo, m.ParentMessageNo, CAST(CONCAT(w.Seen,m.MessageNo,''/'') AS varchar(max)),
                CASE WHEN CHARINDEX(CONCAT(''/'',m.MessageNo,''/''),w.Seen)>0 THEN 1 ELSE 0 END
-        FROM Walk w JOIN dbo.ChatMessage m WITH (UPDLOCK,HOLDLOCK)
-          ON m.ServerID=w.ServerID AND m.ChannelNo=w.ChannelNo AND m.MessageNo=w.ReplyToNo
+        FROM Walk w JOIN dbo.[Message] m WITH (UPDLOCK,HOLDLOCK)
+          ON m.ServerID=w.ServerID AND m.ChannelNo=w.ChannelNo AND m.MessageNo=w.ParentMessageNo
         WHERE w.Cyclic=0
     )
     SELECT TOP (1) @cycle=1 FROM Walk WHERE Cyclic=1 OPTION (MAXRECURSION 0);
