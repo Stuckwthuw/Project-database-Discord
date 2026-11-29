@@ -23,15 +23,17 @@ CREATE TABLE dbo.[User] (
     Email nvarchar(254) NOT NULL,
     PasswordHash varchar(512) NOT NULL,
     CreatedAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
-    AccountStatus nvarchar(30) NOT NULL
+    AccountStatus nvarchar(30) NOT NULL,
+    ProfileID int NULL
 );
 CREATE TABLE dbo.UserProfile (
     ProfileID int PRIMARY KEY,
-    UserID int NOT NULL REFERENCES dbo.[User](UserID),
     Bio nvarchar(1000) NULL,
-    AvatarURL nvarchar(2048) NULL,
-    UNIQUE (UserID)
+    AvatarURL nvarchar(2048) NULL
 );
+ALTER TABLE dbo.[User] ADD CONSTRAINT FK_User_UserProfile
+    FOREIGN KEY (ProfileID) REFERENCES dbo.UserProfile(ProfileID);
+CREATE UNIQUE INDEX UX_User_ProfileID ON dbo.[User](ProfileID) WHERE ProfileID IS NOT NULL;
 CREATE TABLE dbo.ConnectedAccounts (
     UserID int NOT NULL REFERENCES dbo.[User](UserID),
     Platform nvarchar(60) NOT NULL,

@@ -36,7 +36,7 @@
 
 ## Quy ước thiết kế
 
-- Các thuộc tính gạch dưới trong relational model tạo PK như được liệt kê trong [relational_model.md](relational_model.md). `UserProfile.UserID` là FK `UNIQUE` để thể hiện quan hệ 1:1 với User. `ConnectedAccounts` dùng khóa ghép (`UserID`, `Platform`, `ExternalUserName`) để một User có thể lưu nhiều tài khoản ngoài.
+- Các thuộc tính gạch dưới trong relational model tạo PK như được liệt kê trong [relational_model.md](relational_model.md). `User.ProfileID` là FK tùy chọn và unique tới `UserProfile.ProfileID`, thể hiện quan hệ 1:1. `ConnectedAccounts` dùng khóa ghép (`UserID`, `Platform`, `ExternalUserName`) để một User có thể lưu nhiều tài khoản ngoài.
 - Các số vai trò, emoji và kênh có phạm vi trong server. Số tin có phạm vi trong kênh, số tệp có phạm vi trong tin. Cùng một số có thể xuất hiện ở nhiều phạm vi.
 - Mỗi tài khoản ngoài của User là một dòng trong `ConnectedAccounts`; cùng user có thể lưu nhiều tài khoản, kể cả trên cùng một nền tảng.
 - Mỗi kênh thuộc đúng một trong bốn loại và giữ loại đã chọn khi tạo. Thành viên có thể dùng nhiều loại cảm xúc trên một tin, mỗi loại một lần. Danh mục ReactionType và emoji riêng của server là hai đối tượng riêng theo ERD.

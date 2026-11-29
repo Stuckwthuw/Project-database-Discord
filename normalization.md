@@ -14,8 +14,8 @@ Phân tích đúng 19 quan hệ trong ảnh [Relational_Model.png](Relational_Mo
 
 | Quan hệ | PK | Thuộc tính không khóa và phụ thuộc | Nhận xét chuẩn hóa |
 |---|---|---|---|
-| `User` | `UserID` | `UserName`, `Email`, `PasswordHash`, `CreatedAt`, `AccountStatus` | Các thuộc tính tài khoản phụ thuộc vào UserID. |
-| `UserProfile` | `ProfileID` | `UserID`, `Bio`, `AvatarURL`; `UserID` cũng là khóa ứng viên do UNIQUE | Một profile thuộc đúng một user; user có tối đa một profile. |
+| `User` | `UserID` | `UserName`, `Email`, `PasswordHash`, `CreatedAt`, `AccountStatus`, `ProfileID` | Các thuộc tính tài khoản và mã profile tùy chọn phụ thuộc vào UserID. `ProfileID` là FK unique khi khác NULL. |
+| `UserProfile` | `ProfileID` | `Bio`, `AvatarURL` | ProfileID xác định phần thông tin hồ sơ. |
 | `ConnectedAccounts` | (`UserID`, `Platform`, `ExternalUserName`) | Không có thuộc tính ngoài khóa | Một dòng là một tài khoản ngoài cụ thể của một user. |
 | `Server` | `ServerID` | `ServerName`, `CreatedAt`, `Description`, `OwnerID` | Không sao chép tên hoặc mô tả user sang Server. |
 | `Joins` | (`ServerID`, `UserID`) | `Nickname`, `JoinedAt`, `MemberStatus` | Thuộc tính membership phụ thuộc vào toàn bộ cặp server-user. |
@@ -34,11 +34,11 @@ Phân tích đúng 19 quan hệ trong ảnh [Relational_Model.png](Relational_Mo
 | `ReactsWith` | (`ServerID`, `ChannelNo`, `MessageNo`, `UserID`, `Code`) | `ReactedAt` | Lượt reaction được xác định bởi đúng message, user và code. |
 | `Invitation` | `InviteCode` | `ServerID`, `UserID`, `CreatedAt`, `ExpiresAt`, `MaxUses` | InviteCode xác định một lời mời và các thuộc tính của nó. |
 
-Với các phụ thuộc nghiệp vụ đã nêu, những thuộc tính không khóa ở mỗi quan hệ phụ thuộc đầy đủ vào khóa; không có phụ thuộc bắc cầu giữa các thuộc tính không khóa. Do đó, 19 quan hệ đạt 3NF. Các quan hệ chỉ chứa khóa không có phụ thuộc hàm không tầm thường. Các phụ thuộc còn lại có vế trái là khóa chính hoặc khóa ứng viên (`UserProfile.UserID`), nên theo các giả định này các quan hệ cũng đạt BCNF.
+Với các phụ thuộc nghiệp vụ đã nêu, những thuộc tính không khóa ở mỗi quan hệ phụ thuộc đầy đủ vào khóa; không có phụ thuộc bắc cầu giữa các thuộc tính không khóa. Do đó, 19 quan hệ đạt 3NF. Các quan hệ chỉ chứa khóa không có phụ thuộc hàm không tầm thường. Các phụ thuộc còn lại có vế trái là khóa chính hoặc một giá trị `ProfileID` khác NULL, được unique trong `User`, nên theo các giả định này các quan hệ cũng đạt BCNF.
 
 ## Điều chỉnh để bản SQL khớp ERD và giữ chuẩn hóa
 
-- Ảnh được giữ nguyên theo yêu cầu. Trong ảnh, `ProfileID` xuất hiện như FK ở `Role`, còn `UserProfile` thiếu `UserID`. Quan hệ này không khớp với `Has profile` trong ERD; SQL bỏ `Role.ProfileID`, thêm `UserProfile.UserID` làm FK UNIQUE tới `User`.
+- Ảnh relational model mới được giữ nguyên. `ProfileID` là FK ở `User`, trỏ tới PK `UserProfile.ProfileID`; `UserProfile` không chứa `UserID`. SQL dùng đúng cấu trúc này. `ProfileID` trong User nullable để user có thể chưa có hồ sơ, và unique khi có giá trị để không dùng chung một hồ sơ.
 - `ConnectedAccounts` lưu nhiều tài khoản cho một User, nên PK phải gồm (`UserID`, `Platform`, `ExternalUserName`). Chỉ dùng UserID làm PK sẽ không lưu được nhiều tài khoản cho cùng user.
 - `ParentCategorySVID` và `ParentCategoryCNNO` trong ảnh được triển khai bằng `ServerID` hiện có cùng `ParentNo`; như vậy vẫn tạo FK ghép tới Category trong cùng server mà không lặp ServerID.
 - Khóa cha của Message được hiển thị đủ ba thành phần trong ảnh. Vì quy tắc yêu cầu reply cùng channel, SQL lưu `ParentMessageNo`; `ServerID` và `ChannelNo` hiện tại hoàn tất FK ghép tự tham chiếu. Lưu lại bản sao của hai cột khóa sẽ tạo phụ thuộc bộ phận và không cần thiết.

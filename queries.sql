@@ -3,7 +3,7 @@ GO
 -- Phần I · Tài khoản và thành viên
 -- Q01. Hồ sơ công khai của mỗi người dùng. LEFT JOIN giữ cả người chưa lập hồ sơ.
 SELECT u.UserID,u.UserName,p.Bio,p.AvatarURL
-FROM dbo.[User] u LEFT JOIN dbo.UserProfile p ON p.UserID=u.UserID
+FROM dbo.[User] u LEFT JOIN dbo.UserProfile p ON p.ProfileID=u.ProfileID
 ORDER BY u.UserID;
 
 -- Q02. An đã liên kết tài khoản nào? Mỗi giá trị đa trị cho một dòng.

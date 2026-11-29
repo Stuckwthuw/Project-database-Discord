@@ -16,9 +16,12 @@ BEGIN TRY
       (4,N'duy',N'duy@example.test','demo-duy','2026-11-03T10:00:00',N'Active'),
       (5,N'linh',N'linh@example.test','demo-linh','2026-11-04T10:00:00',N'Active'),
       (6,N'minh',N'minh@example.test','demo-minh','2026-11-05T10:00:00',N'Active');
-    INSERT dbo.UserProfile (ProfileID,UserID,Bio,AvatarURL) VALUES
-      (101,1,N'Học thiết kế cơ sở dữ liệu.',N'/avatars/an.png'),
-      (102,2,N'Trợ giảng SQL.',NULL),(103,3,N'Quản lý CLB Game.',N'/avatars/chi.png');
+    INSERT dbo.UserProfile (ProfileID,Bio,AvatarURL) VALUES
+      (101,N'Học thiết kế cơ sở dữ liệu.',N'/avatars/an.png'),
+      (102,N'Trợ giảng SQL.',NULL),(103,N'Quản lý CLB Game.',N'/avatars/chi.png');
+    UPDATE dbo.[User] SET ProfileID=101 WHERE UserID=1;
+    UPDATE dbo.[User] SET ProfileID=102 WHERE UserID=2;
+    UPDATE dbo.[User] SET ProfileID=103 WHERE UserID=3;
     INSERT dbo.ConnectedAccounts (UserID,Platform,ExternalUserName) VALUES
       (1,N'GitHub',N'an-dev'),(1,N'Steam',N'an-play'),(2,N'GitHub',N'binh-sql'),
       (3,N'Twitch',N'chi-live'),(4,N'Steam',N'duy-game');
