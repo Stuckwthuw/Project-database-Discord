@@ -81,9 +81,16 @@ CREATE TABLE dbo.Channel (
     ParentNo int NULL,
     PRIMARY KEY (ServerID, ChannelNo),
     UNIQUE (ServerID, ChannelName, CreatedAt),
-    CHECK (ParentNo IS NULL OR ParentNo <> ChannelNo)
+    CHECK (ParentNo IS NULL OR ParentNo <> ChannelNo),
+    CONSTRAINT CK_Channel_CategoryHasNoParent CHECK (Kind <> 'C' OR ParentNo IS NULL)
 );
 CREATE TABLE dbo.CategoryChannel (
+    ServerID int NOT NULL, ChannelNo int NOT NULL,
+    PRIMARY KEY (ServerID, ChannelNo),
+    FOREIGN KEY (ServerID, ChannelNo)
+        REFERENCES dbo.Channel(ServerID, ChannelNo) ON DELETE CASCADE
+);
+CREATE TABLE dbo.MessageChannel (
     ServerID int NOT NULL, ChannelNo int NOT NULL,
     PRIMARY KEY (ServerID, ChannelNo),
     FOREIGN KEY (ServerID, ChannelNo)
@@ -94,7 +101,7 @@ CREATE TABLE dbo.TextChannel (
     SlowModeSeconds int NOT NULL DEFAULT 0 CHECK (SlowModeSeconds >= 0),
     PRIMARY KEY (ServerID, ChannelNo),
     FOREIGN KEY (ServerID, ChannelNo)
-        REFERENCES dbo.Channel(ServerID, ChannelNo) ON DELETE CASCADE
+        REFERENCES dbo.MessageChannel(ServerID, ChannelNo) ON DELETE CASCADE
 );
 CREATE TABLE dbo.VoiceChannel (
     ServerID int NOT NULL, ChannelNo int NOT NULL,
@@ -109,7 +116,7 @@ CREATE TABLE dbo.AnnouncementChannel (
     AllowFollow bit NOT NULL DEFAULT 0,
     PRIMARY KEY (ServerID, ChannelNo),
     FOREIGN KEY (ServerID, ChannelNo)
-        REFERENCES dbo.Channel(ServerID, ChannelNo) ON DELETE CASCADE
+        REFERENCES dbo.MessageChannel(ServerID, ChannelNo) ON DELETE CASCADE
 );
 ALTER TABLE dbo.Channel ADD FOREIGN KEY (ServerID, ParentNo)
     REFERENCES dbo.CategoryChannel(ServerID, ChannelNo);
@@ -120,7 +127,7 @@ CREATE TABLE dbo.ChatMessage (
     SentAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
     IsEdited bit NOT NULL DEFAULT 0, ReplyToNo int NULL,
     PRIMARY KEY (ServerID, ChannelNo, MessageNo),
-    FOREIGN KEY (ServerID, ChannelNo) REFERENCES dbo.Channel(ServerID, ChannelNo),
+    FOREIGN KEY (ServerID, ChannelNo) REFERENCES dbo.MessageChannel(ServerID, ChannelNo),
     FOREIGN KEY (ServerID, AuthorID) REFERENCES dbo.ServerMember(ServerID, UserID),
     FOREIGN KEY (ServerID, ChannelNo, ReplyToNo)
         REFERENCES dbo.ChatMessage(ServerID, ChannelNo, MessageNo),
@@ -169,6 +176,9 @@ BEGIN
     INSERT dbo.CategoryChannel (ServerID, ChannelNo)
         SELECT i.ServerID, i.ChannelNo FROM inserted i WHERE i.Kind = ''C''
         AND NOT EXISTS (SELECT 1 FROM dbo.CategoryChannel s WHERE s.ServerID=i.ServerID AND s.ChannelNo=i.ChannelNo);
+    INSERT dbo.MessageChannel (ServerID, ChannelNo)
+        SELECT i.ServerID, i.ChannelNo FROM inserted i WHERE i.Kind IN (''T'',''A'')
+        AND NOT EXISTS (SELECT 1 FROM dbo.MessageChannel s WHERE s.ServerID=i.ServerID AND s.ChannelNo=i.ChannelNo);
     INSERT dbo.TextChannel (ServerID, ChannelNo)
         SELECT i.ServerID, i.ChannelNo FROM inserted i WHERE i.Kind = ''T''
         AND NOT EXISTS (SELECT 1 FROM dbo.TextChannel s WHERE s.ServerID=i.ServerID AND s.ChannelNo=i.ChannelNo);
@@ -216,6 +226,19 @@ BEGIN
                    WHERE s.ServerID=d.ServerID AND s.ChannelNo=d.ChannelNo))
         THROW 51003, N''Kênh cha phải có một dòng chuyên biệt.'', 1;
 END');
+EXEC(N'CREATE TRIGGER dbo.ProtectMessageChannel ON dbo.MessageChannel AFTER INSERT, UPDATE, DELETE AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
+               ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind NOT IN (''T'',''A''))
+        THROW 51008, N''MessageChannel chỉ gồm text và announcement channel.'', 1;
+    IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
+               ON c.ServerID=d.ServerID AND c.ChannelNo=d.ChannelNo
+               WHERE NOT EXISTS (SELECT 1 FROM dbo.MessageChannel s
+                   WHERE s.ServerID=d.ServerID AND s.ChannelNo=d.ChannelNo))
+        THROW 51003, N''Kênh có tin nhắn phải còn trong MessageChannel.'', 1;
+END');
+
 EXEC(N'CREATE TRIGGER dbo.ProtectTextChannel ON dbo.TextChannel AFTER INSERT, UPDATE, DELETE AS
 BEGIN
     SET NOCOUNT ON;

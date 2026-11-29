@@ -4,17 +4,17 @@
 
 ## Nội dung bài nộp
 
-1. **Thiết kế khái niệm.** [Sơ đồ Chen của nhóm](Chen_ERD.drawio.png). File PNG chứa dữ liệu draw.io, có thể mở trong diagrams.net để chỉnh sửa.
-2. **Chuyển sang quan hệ.** [Ánh xạ thực thể, liên kết, PK, AK và FK](relational_model.md) và [sơ đồ quan hệ xem nhanh](Relational_Schema.svg). Tài liệu ánh xạ liệt kê từng FK ghép theo đúng thứ tự cột.
-3. **Cài đặt trong SQL Server.** [project.sql](project.sql) tạo cơ sở dữ liệu DiscordPart1, 18 bảng, các khóa và trigger.
-4. **Nạp dữ liệu.** [insert_data.sql](insert_data.sql) nạp dữ liệu vào đủ 18 bảng. Có 6 tài khoản, 2 server, 7 lượt tham gia, 11 kênh, 8 tin nhắn và 5 lượt thả cảm xúc.
+1. **Thiết kế khái niệm.** [Sơ đồ Chen editable](Chen_ERD.drawio) và [bản xem PNG](Chen_ERD.drawio.png).
+2. **Chuyển sang quan hệ.** [Mô hình quan hệ editable](Relational_Model.drawio), [ánh xạ thực thể, liên kết, PK, AK và FK](relational_model.md) và [bản xem nhanh](Relational_Schema.svg). Tài liệu ánh xạ liệt kê từng FK ghép theo đúng thứ tự cột.
+3. **Cài đặt trong SQL Server.** [project.sql](project.sql) tạo cơ sở dữ liệu DiscordPart1, 19 bảng, các khóa và trigger.
+4. **Nạp dữ liệu.** [insert_data.sql](insert_data.sql) nạp dữ liệu vào đủ 19 bảng. Có 6 tài khoản, 2 server, 7 lượt tham gia, 11 kênh, 8 tin nhắn và 5 lượt thả cảm xúc.
 5. **Khai thác dữ liệu.** [queries.sql](queries.sql) gồm 12 câu hỏi và truy vấn tương ứng.
 6. **Chuẩn hóa.** [normalization.md](normalization.md) trình bày các phụ thuộc hàm, minh họa phân rã qua 1NF, 2NF, 3NF và kết luận cho từng bảng.
 
 ## Chạy trong SQL Server Management Studio
 
 1. Kết nối một SQL Server 2016 trở lên bằng tài khoản được tạo CSDL. Mở [project.sql](project.sql), chạy toàn bộ file trên một kết nối. Script yêu cầu tên DiscordPart1 còn trống và cấu hình nested triggers được bật.
-2. Chạy [insert_data.sql](insert_data.sql) đúng một lần. Script không dùng transaction tường minh; nếu lỗi giữa chừng, dữ liệu do các lệnh đã thành công vẫn còn. Muốn nạp lại từ đầu, xóa DiscordPart1 rồi chạy lại bước 1 và file này. Trigger tự tạo tư cách thành viên cho chủ sở hữu, kênh văn bản đầu tiên và bản ghi chuyên biệt của mỗi kênh.
+2. Chạy [insert_data.sql](insert_data.sql) đúng một lần. Script không dùng transaction tường minh; nếu lỗi giữa chừng, dữ liệu do các lệnh đã thành công vẫn còn. Muốn nạp lại từ đầu, xóa DiscordPart1 rồi chạy lại bước 1 và file này. Trigger tự tạo tư cách thành viên cho chủ sở hữu, kênh văn bản đầu tiên và các dòng subtype tương ứng; `MessageChannel` gom Text/Announcement để FK của tin nhắn chỉ nhận hai loại này.
 3. Chạy [queries.sql](queries.sql). Đối chiếu 12 tập kết quả bên dưới.
 
 ## Đối chiếu kết quả truy vấn

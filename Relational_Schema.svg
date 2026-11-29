@@ -1,410 +1,304 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2910 2110" width="2910" height="2110" role="img">
-  <title>Discord Community Database — Relational schema</title>
-  <rect x="0" y="0" width="2910" height="2110" fill="white" />
-  <polyline points="610,523 450,523" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="603,530 603,516" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="590,530 590,516" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="451,516 464,523 451,530" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="472.0" cy="523.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="1010,523 1250,523" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1017,516 1017,530" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1030,516 1030,530" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1249,530 1236,523 1249,516" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="1228.0" cy="523.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="755,652 755,835" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="762,659 748,659" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="762,672 748,672" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="748,834 755,821 762,834" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="755.0" cy="813.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="1286,625 1286,771 940,771 940,835" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1293,632 1279,632" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1293,645 1279,645" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="933,834 940,821 947,834" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="933,815 947,815" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1650,523 1850,523" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1657,516 1657,530" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1670,516 1670,530" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1849,530 1836,523 1849,516" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="1828.0" cy="523.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="2250,523 2450,523" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="2257,516 2257,530" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="2270,516 2270,530" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="2449,530 2436,523 2449,516" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="2428.0" cy="523.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="1010,895 1110,895 1110,697 2650,697 2650,571" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1017,888 1017,902" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1030,888 1030,902" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="2657,572 2650,585 2643,572" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="2650.0" cy="593.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="1450,625 1450,835" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1457,632 1443,632" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1457,645 1443,645" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1443,834 1450,821 1457,834" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="1450.0" cy="813.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="610,912 450,912" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="603,919 603,905" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="590,919 590,905" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="451,905 464,912 451,919" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="472.0" cy="912.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="1620,625 1620,735 1714,735 1714,1255" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1627,632 1613,632" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1627,645 1613,645" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1707,1254 1714,1241 1721,1254" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1707,1235 1721,1235" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="610,987 515,987 515,1337 450,1337" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="603,994 603,980" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="590,994 590,980" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="451,1330 464,1337 451,1344" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="472.0" cy="1337.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="785,1025 785,1255" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="792,1032 778,1032" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="792,1045 778,1045" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="778,1254 785,1241 792,1254" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="785.0" cy="1233.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="610,1418 450,1418" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="603,1425 603,1411" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="590,1425 590,1411" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="451,1411 464,1418 451,1425" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="472.0" cy="1418.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="1500,1361 1010,1361" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1493,1368 1493,1354" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1480,1368 1480,1354" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1011,1354 1024,1361 1011,1368" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="1032.0" cy="1361.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="1010,1308 1100,1308 1100,1163 950,1163 950,1255" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1017,1301 1017,1315" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="1032.0" cy="1308.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="943,1254 950,1241 957,1254" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="950.0" cy="1233.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="784,1526 784,1695" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="791,1533 777,1533" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="791,1546 777,1546" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="777,1694 784,1681 791,1694" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="784.0" cy="1673.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="1900,1311 2210,1311" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1907,1304 1907,1318" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1920,1304 1920,1318" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="2203,1318 2203,1304" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="2188.0" cy="1311.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="2210,1349 1900,1349" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="2203,1356 2203,1342" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="2188.0" cy="1349.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="1901,1342 1914,1349 1901,1356" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="1922.0" cy="1349.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="1552,1499 1552,1615 1410,1615 1410,1695" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1559,1506 1545,1506" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1559,1519 1545,1519" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1403,1688 1417,1688" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="1410.0" cy="1673.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="1701,1499 1701,1605 2010,1605 2010,1695" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1708,1506 1694,1506" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1708,1519 1694,1519" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="2003,1688 2017,1688" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="2010.0" cy="1673.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="1855,1499 1855,1565 2610,1565 2610,1695" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1862,1506 1848,1506" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1862,1519 1848,1519" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="2603,1688 2617,1688" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="2610.0" cy="1673.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="790,435 790,400" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="783,428 797,428" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="783,415 797,415" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="797,407 783,407" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="790.0" cy="422.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="220,1695 220,1472" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="213,1688 227,1688" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="213,1675 227,1675" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="227,1473 220,1486 213,1473" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="220.0" cy="1494.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="1955,246 2038,246" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="2031,253 2031,239" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="2018,253 2018,239" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="1955,290 2038,290" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="2031,297 2031,283" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="2016.0" cy="290.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="1955,334 2038,334" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="2037,341 2024,334 2037,327" fill="none" stroke="#42646C" stroke-width="2" />
-  <circle cx="2016.0" cy="334.0" r="5" fill="white" stroke="#42646C" stroke-width="2" />
-  <polyline points="1955,378 2038,378" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="2037,385 2024,378 2037,371" fill="none" stroke="#42646C" stroke-width="2" />
-  <polyline points="2018,385 2018,371" fill="none" stroke="#42646C" stroke-width="2" />
-  <text x="50.0" y="57.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="43" fill="#163B45" font-weight="bold">Discord Community Database</text>
-  <text x="52.0" y="113.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" fill="#4F6872" font-weight="normal">Relational ERD  /  Crow’s Foot notation  /  SQL Server</text>
-  <text x="54.0" y="164.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="17" fill="#4F6872" font-weight="normal">PK  Primary key       FK  Foreign key       ?  Nullable column       Composite foreign keys are listed on the “Keys and constraints” page.</text>
-  <text x="960.0" y="1145.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#4F6872" font-weight="bold">replies to</text>
-  <text x="1970.0" y="1296.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#4F6872" font-weight="bold">category subtype</text>
-  <text x="1940.0" y="1367.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#4F6872" font-weight="bold">groups child channels</text>
-  <rect x="610.0" y="435.0" width="400.0" height="217.0" fill="#FFFFFF" stroke="#225B5B" stroke-width="2" />
-  <rect x="610.0" y="435.0" width="400.0" height="46.0" fill="#225B5B" stroke="#225B5B" stroke-width="1" />
-  <text x="622.0" y="458.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">AppUser</text>
-  <text x="620.0" y="494.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK</text>
-  <text x="677.0" y="494.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">UserID</text>
-  <text x="853.0" y="494.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="677.0" y="521.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">UserName</text>
-  <text x="853.0" y="521.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(80)</text>
-  <text x="677.0" y="548.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">Email</text>
-  <text x="853.0" y="548.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(254)</text>
-  <text x="677.0" y="575.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">PasswordHash</text>
-  <text x="853.0" y="575.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">VARCHAR(512)</text>
-  <text x="677.0" y="602.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">CreatedAt</text>
-  <text x="853.0" y="602.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">DATETIME2(7)</text>
-  <text x="677.0" y="629.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">AccountStatus</text>
-  <text x="853.0" y="629.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(30)</text>
-  <rect x="610.0" y="237.0" width="400.0" height="163.0" fill="#FFFFFF" stroke="#225B5B" stroke-width="2" />
-  <rect x="610.0" y="237.0" width="400.0" height="46.0" fill="#225B5B" stroke="#225B5B" stroke-width="1" />
-  <text x="622.0" y="260.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">UserProfile</text>
-  <text x="620.0" y="296.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK</text>
-  <text x="677.0" y="296.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ProfileID</text>
-  <text x="853.0" y="296.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="620.0" y="323.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">FK</text>
-  <text x="677.0" y="323.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">UserID</text>
-  <text x="853.0" y="323.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="677.0" y="350.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">Bio</text>
-  <text x="853.0" y="350.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(1000) ?</text>
-  <text x="677.0" y="377.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">AvatarURL</text>
-  <text x="853.0" y="377.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(2048) ?</text>
-  <rect x="50.0" y="435.0" width="400.0" height="136.0" fill="#FFFFFF" stroke="#225B5B" stroke-width="2" />
-  <rect x="50.0" y="435.0" width="400.0" height="46.0" fill="#225B5B" stroke="#225B5B" stroke-width="1" />
-  <text x="62.0" y="458.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">UserConnection</text>
-  <text x="60.0" y="494.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK,FK</text>
-  <text x="117.0" y="494.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">UserID</text>
-  <text x="293.0" y="494.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="60.0" y="521.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK</text>
-  <text x="117.0" y="521.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">Platform</text>
-  <text x="293.0" y="521.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(60)</text>
-  <text x="60.0" y="548.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK</text>
-  <text x="117.0" y="548.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ExternalUserName</text>
-  <text x="293.0" y="548.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(100)</text>
-  <rect x="1250.0" y="435.0" width="400.0" height="190.0" fill="#FFFFFF" stroke="#225B5B" stroke-width="2" />
-  <rect x="1250.0" y="435.0" width="400.0" height="46.0" fill="#225B5B" stroke="#225B5B" stroke-width="1" />
-  <text x="1262.0" y="458.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">DiscordServer</text>
-  <text x="1260.0" y="494.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK</text>
-  <text x="1317.0" y="494.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ServerID</text>
-  <text x="1493.0" y="494.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="1317.0" y="521.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">ServerName</text>
-  <text x="1493.0" y="521.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(100)</text>
-  <text x="1317.0" y="548.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">CreatedAt</text>
-  <text x="1493.0" y="548.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">DATETIME2(7)</text>
-  <text x="1317.0" y="575.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">Description</text>
-  <text x="1493.0" y="575.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(1000) ?</text>
-  <text x="1260.0" y="602.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">FK</text>
-  <text x="1317.0" y="602.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">OwnerID</text>
-  <text x="1493.0" y="602.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <rect x="610.0" y="835.0" width="400.0" height="190.0" fill="#FFFFFF" stroke="#225B5B" stroke-width="2" />
-  <rect x="610.0" y="835.0" width="400.0" height="46.0" fill="#225B5B" stroke="#225B5B" stroke-width="1" />
-  <text x="622.0" y="858.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">ServerMember</text>
-  <text x="620.0" y="894.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK,FK</text>
-  <text x="677.0" y="894.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ServerID</text>
-  <text x="853.0" y="894.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="620.0" y="921.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK,FK</text>
-  <text x="677.0" y="921.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">UserID</text>
-  <text x="853.0" y="921.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="677.0" y="948.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">Nickname</text>
-  <text x="853.0" y="948.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(100)</text>
-  <text x="677.0" y="975.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">JoinedAt</text>
-  <text x="853.0" y="975.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">DATETIME2(7)</text>
-  <text x="677.0" y="1002.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">MemberStatus</text>
-  <text x="853.0" y="1002.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(30)</text>
-  <rect x="1850.0" y="435.0" width="400.0" height="190.0" fill="#FFFFFF" stroke="#225B5B" stroke-width="2" />
-  <rect x="1850.0" y="435.0" width="400.0" height="46.0" fill="#225B5B" stroke="#225B5B" stroke-width="1" />
-  <text x="1862.0" y="458.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">ServerRole</text>
-  <text x="1860.0" y="494.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK,FK</text>
-  <text x="1917.0" y="494.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ServerID</text>
-  <text x="2093.0" y="494.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="1860.0" y="521.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK</text>
-  <text x="1917.0" y="521.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">RoleNo</text>
-  <text x="2093.0" y="521.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="1917.0" y="548.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">RoleName</text>
-  <text x="2093.0" y="548.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(100)</text>
-  <text x="1917.0" y="575.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">Color</text>
-  <text x="2093.0" y="575.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">CHAR(7)</text>
-  <text x="1917.0" y="602.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">PermissionDescription</text>
-  <text x="2093.0" y="602.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(1000) ?</text>
-  <rect x="2450.0" y="435.0" width="400.0" height="136.0" fill="#FFFFFF" stroke="#225B5B" stroke-width="2" />
-  <rect x="2450.0" y="435.0" width="400.0" height="46.0" fill="#225B5B" stroke="#225B5B" stroke-width="1" />
-  <text x="2462.0" y="458.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">MemberRole</text>
-  <text x="2460.0" y="494.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK,FK</text>
-  <text x="2517.0" y="494.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ServerID</text>
-  <text x="2693.0" y="494.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="2460.0" y="521.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK,FK</text>
-  <text x="2517.0" y="521.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">UserID</text>
-  <text x="2693.0" y="521.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="2460.0" y="548.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK,FK</text>
-  <text x="2517.0" y="548.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">RoleNo</text>
-  <text x="2693.0" y="548.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <rect x="1500.0" y="1255.0" width="400.0" height="244.0" fill="#FFFFFF" stroke="#294E70" stroke-width="2" />
-  <rect x="1500.0" y="1255.0" width="400.0" height="46.0" fill="#294E70" stroke="#294E70" stroke-width="1" />
-  <text x="1512.0" y="1278.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">Channel</text>
-  <text x="1510.0" y="1314.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#294E70" font-weight="bold">PK,FK</text>
-  <text x="1567.0" y="1314.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ServerID</text>
-  <text x="1743.0" y="1314.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="1510.0" y="1341.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#294E70" font-weight="bold">PK</text>
-  <text x="1567.0" y="1341.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ChannelNo</text>
-  <text x="1743.0" y="1341.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="1567.0" y="1368.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">ChannelName</text>
-  <text x="1743.0" y="1368.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(100)</text>
-  <text x="1567.0" y="1395.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">CreatedAt</text>
-  <text x="1743.0" y="1395.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">DATETIME2(7)</text>
-  <text x="1567.0" y="1422.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">DisplayPosition</text>
-  <text x="1743.0" y="1422.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="1567.0" y="1449.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">Kind</text>
-  <text x="1743.0" y="1449.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">CHAR(1)</text>
-  <text x="1510.0" y="1476.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#294E70" font-weight="bold">FK</text>
-  <text x="1567.0" y="1476.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">ParentNo</text>
-  <text x="1743.0" y="1476.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT ?</text>
-  <rect x="2210.0" y="1255.0" width="400.0" height="109.0" fill="#FFFFFF" stroke="#294E70" stroke-width="2" />
-  <rect x="2210.0" y="1255.0" width="400.0" height="46.0" fill="#294E70" stroke="#294E70" stroke-width="1" />
-  <text x="2222.0" y="1278.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">CategoryChannel</text>
-  <text x="2220.0" y="1314.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#294E70" font-weight="bold">PK,FK</text>
-  <text x="2277.0" y="1314.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ServerID</text>
-  <text x="2453.0" y="1314.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="2220.0" y="1341.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#294E70" font-weight="bold">PK,FK</text>
-  <text x="2277.0" y="1341.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ChannelNo</text>
-  <text x="2453.0" y="1341.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <rect x="1210.0" y="1695.0" width="400.0" height="136.0" fill="#FFFFFF" stroke="#294E70" stroke-width="2" />
-  <rect x="1210.0" y="1695.0" width="400.0" height="46.0" fill="#294E70" stroke="#294E70" stroke-width="1" />
-  <text x="1222.0" y="1718.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">TextChannel</text>
-  <text x="1220.0" y="1754.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#294E70" font-weight="bold">PK,FK</text>
-  <text x="1277.0" y="1754.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ServerID</text>
-  <text x="1453.0" y="1754.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="1220.0" y="1781.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#294E70" font-weight="bold">PK,FK</text>
-  <text x="1277.0" y="1781.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ChannelNo</text>
-  <text x="1453.0" y="1781.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="1277.0" y="1808.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">SlowModeSeconds</text>
-  <text x="1453.0" y="1808.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <rect x="1810.0" y="1695.0" width="400.0" height="163.0" fill="#FFFFFF" stroke="#294E70" stroke-width="2" />
-  <rect x="1810.0" y="1695.0" width="400.0" height="46.0" fill="#294E70" stroke="#294E70" stroke-width="1" />
-  <text x="1822.0" y="1718.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">VoiceChannel</text>
-  <text x="1820.0" y="1754.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#294E70" font-weight="bold">PK,FK</text>
-  <text x="1877.0" y="1754.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ServerID</text>
-  <text x="2053.0" y="1754.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="1820.0" y="1781.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#294E70" font-weight="bold">PK,FK</text>
-  <text x="1877.0" y="1781.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ChannelNo</text>
-  <text x="2053.0" y="1781.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="1877.0" y="1808.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">UserLimit</text>
-  <text x="2053.0" y="1808.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="1877.0" y="1835.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">Bitrate</text>
-  <text x="2053.0" y="1835.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <rect x="2410.0" y="1695.0" width="400.0" height="136.0" fill="#FFFFFF" stroke="#294E70" stroke-width="2" />
-  <rect x="2410.0" y="1695.0" width="400.0" height="46.0" fill="#294E70" stroke="#294E70" stroke-width="1" />
-  <text x="2422.0" y="1718.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">AnnouncementChannel</text>
-  <text x="2420.0" y="1754.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#294E70" font-weight="bold">PK,FK</text>
-  <text x="2477.0" y="1754.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ServerID</text>
-  <text x="2653.0" y="1754.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="2420.0" y="1781.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#294E70" font-weight="bold">PK,FK</text>
-  <text x="2477.0" y="1781.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ChannelNo</text>
-  <text x="2653.0" y="1781.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="2477.0" y="1808.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">AllowFollow</text>
-  <text x="2653.0" y="1808.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">BIT</text>
-  <rect x="610.0" y="1255.0" width="400.0" height="271.0" fill="#FFFFFF" stroke="#615074" stroke-width="2" />
-  <rect x="610.0" y="1255.0" width="400.0" height="46.0" fill="#615074" stroke="#615074" stroke-width="1" />
-  <text x="622.0" y="1278.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">ChatMessage</text>
-  <text x="620.0" y="1314.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#615074" font-weight="bold">PK,FK</text>
-  <text x="677.0" y="1314.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ServerID</text>
-  <text x="853.0" y="1314.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="620.0" y="1341.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#615074" font-weight="bold">PK,FK</text>
-  <text x="677.0" y="1341.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ChannelNo</text>
-  <text x="853.0" y="1341.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="620.0" y="1368.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#615074" font-weight="bold">PK</text>
-  <text x="677.0" y="1368.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">MessageNo</text>
-  <text x="853.0" y="1368.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="620.0" y="1395.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#615074" font-weight="bold">FK</text>
-  <text x="677.0" y="1395.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">AuthorID</text>
-  <text x="853.0" y="1395.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="677.0" y="1422.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">Body</text>
-  <text x="853.0" y="1422.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(MAX)</text>
-  <text x="677.0" y="1449.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">SentAt</text>
-  <text x="853.0" y="1449.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">DATETIME2(7)</text>
-  <text x="677.0" y="1476.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">IsEdited</text>
-  <text x="853.0" y="1476.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">BIT</text>
-  <text x="620.0" y="1503.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#615074" font-weight="bold">FK</text>
-  <text x="677.0" y="1503.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">ReplyToNo</text>
-  <text x="853.0" y="1503.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT ?</text>
-  <rect x="610.0" y="1695.0" width="400.0" height="244.0" fill="#FFFFFF" stroke="#615074" stroke-width="2" />
-  <rect x="610.0" y="1695.0" width="400.0" height="46.0" fill="#615074" stroke="#615074" stroke-width="1" />
-  <text x="622.0" y="1718.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">Attachment</text>
-  <text x="620.0" y="1754.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#615074" font-weight="bold">PK,FK</text>
-  <text x="677.0" y="1754.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ServerID</text>
-  <text x="853.0" y="1754.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="620.0" y="1781.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#615074" font-weight="bold">PK,FK</text>
-  <text x="677.0" y="1781.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ChannelNo</text>
-  <text x="853.0" y="1781.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="620.0" y="1808.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#615074" font-weight="bold">PK,FK</text>
-  <text x="677.0" y="1808.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">MessageNo</text>
-  <text x="853.0" y="1808.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="620.0" y="1835.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#615074" font-weight="bold">PK</text>
-  <text x="677.0" y="1835.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">FileNo</text>
-  <text x="853.0" y="1835.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="677.0" y="1862.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">FileName</text>
-  <text x="853.0" y="1862.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(255)</text>
-  <text x="677.0" y="1889.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">StoragePath</text>
-  <text x="853.0" y="1889.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(2048)</text>
-  <text x="677.0" y="1916.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">FileType</text>
-  <text x="853.0" y="1916.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(100)</text>
-  <rect x="50.0" y="1695.0" width="400.0" height="82.0" fill="#FFFFFF" stroke="#225B5B" stroke-width="2" />
-  <rect x="50.0" y="1695.0" width="400.0" height="46.0" fill="#225B5B" stroke="#225B5B" stroke-width="1" />
-  <text x="62.0" y="1718.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">ReactionType</text>
-  <text x="60.0" y="1754.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK</text>
-  <text x="117.0" y="1754.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">Code</text>
-  <text x="293.0" y="1754.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(80)</text>
-  <rect x="50.0" y="1255.0" width="400.0" height="217.0" fill="#FFFFFF" stroke="#615074" stroke-width="2" />
-  <rect x="50.0" y="1255.0" width="400.0" height="46.0" fill="#615074" stroke="#615074" stroke-width="1" />
-  <text x="62.0" y="1278.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">Reaction</text>
-  <text x="60.0" y="1314.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#615074" font-weight="bold">PK,FK</text>
-  <text x="117.0" y="1314.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ServerID</text>
-  <text x="293.0" y="1314.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="60.0" y="1341.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#615074" font-weight="bold">PK,FK</text>
-  <text x="117.0" y="1341.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ChannelNo</text>
-  <text x="293.0" y="1341.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="60.0" y="1368.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#615074" font-weight="bold">PK,FK</text>
-  <text x="117.0" y="1368.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">MessageNo</text>
-  <text x="293.0" y="1368.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="60.0" y="1395.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#615074" font-weight="bold">PK,FK</text>
-  <text x="117.0" y="1395.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">UserID</text>
-  <text x="293.0" y="1395.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="60.0" y="1422.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#615074" font-weight="bold">PK,FK</text>
-  <text x="117.0" y="1422.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">Code</text>
-  <text x="293.0" y="1422.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(80)</text>
-  <text x="117.0" y="1449.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">ReactedAt</text>
-  <text x="293.0" y="1449.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">DATETIME2(7)</text>
-  <rect x="50.0" y="835.0" width="400.0" height="217.0" fill="#FFFFFF" stroke="#225B5B" stroke-width="2" />
-  <rect x="50.0" y="835.0" width="400.0" height="46.0" fill="#225B5B" stroke="#225B5B" stroke-width="1" />
-  <text x="62.0" y="858.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">Invitation</text>
-  <text x="60.0" y="894.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK</text>
-  <text x="117.0" y="894.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">InviteCode</text>
-  <text x="293.0" y="894.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">VARCHAR(64)</text>
-  <text x="60.0" y="921.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">FK</text>
-  <text x="117.0" y="921.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">ServerID</text>
-  <text x="293.0" y="921.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="60.0" y="948.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">FK</text>
-  <text x="117.0" y="948.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">CreatorID</text>
-  <text x="293.0" y="948.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="117.0" y="975.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">CreatedAt</text>
-  <text x="293.0" y="975.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">DATETIME2(7)</text>
-  <text x="117.0" y="1002.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">ExpiresAt</text>
-  <text x="293.0" y="1002.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">DATETIME2(7)</text>
-  <text x="117.0" y="1029.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">MaxUses</text>
-  <text x="293.0" y="1029.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <rect x="1250.0" y="835.0" width="400.0" height="190.0" fill="#FFFFFF" stroke="#225B5B" stroke-width="2" />
-  <rect x="1250.0" y="835.0" width="400.0" height="46.0" fill="#225B5B" stroke="#225B5B" stroke-width="1" />
-  <text x="1262.0" y="858.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" fill="#FFFFFF" font-weight="bold">CustomEmoji</text>
-  <text x="1260.0" y="894.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK,FK</text>
-  <text x="1317.0" y="894.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">ServerID</text>
-  <text x="1493.0" y="894.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="1260.0" y="921.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="12" fill="#225B5B" font-weight="bold">PK</text>
-  <text x="1317.0" y="921.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="bold">EmojiNo</text>
-  <text x="1493.0" y="921.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">INT</text>
-  <text x="1317.0" y="948.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">EmojiName</text>
-  <text x="1493.0" y="948.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(80)</text>
-  <text x="1317.0" y="975.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">ImagePath</text>
-  <text x="1493.0" y="975.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">NVARCHAR(2048)</text>
-  <text x="1317.0" y="1002.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15" fill="#163B45" font-weight="normal">CreatedAt</text>
-  <text x="1493.0" y="1002.5" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14" fill="#4F6872" font-weight="normal">DATETIME2(7)</text>
-  <text x="1950.0" y="210.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" fill="#163B45" font-weight="bold">Relationship ends</text>
-  <text x="2059.0" y="246.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16" fill="#163B45" font-weight="normal">Exactly one  ·  1</text>
-  <text x="2059.0" y="290.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16" fill="#163B45" font-weight="normal">Zero or one  ·  0..1</text>
-  <text x="2059.0" y="334.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16" fill="#163B45" font-weight="normal">Zero or more  ·  0..*</text>
-  <text x="2059.0" y="378.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16" fill="#163B45" font-weight="normal">One or more  ·  1..*</text>
-  <text x="1510.0" y="2020.0" dominant-baseline="central" font-family="Arial, sans-serif" font-size="17" fill="#4F6872" font-weight="normal">Each channel must have exactly one subtype. Only text and announcement channels accept messages.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2520 2020" width="2520" height="2020" role="img">
+<title>Discord relational schema</title>
+<defs><linearGradient id="pkfk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a917"/><stop offset="1" stop-color="#3399ff"/></linearGradient></defs>
+<rect width="100%" height="100%" fill="#0b0c0e"/>
+<text x="50" y="64" font-family="Segoe UI,Arial,sans-serif" font-size="38" font-weight="700" fill="#f2f2f2">Discord Community Database</text>
+<text x="52" y="105" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#c8c8c8">Relational model · PK / FK · Composite keys and subtype tables</text>
+<rect x="50" y="124" width="34" height="24" rx="3" fill="#60a917"/><text x="94" y="143" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">PK</text>
+<rect x="150" y="124" width="34" height="24" rx="3" fill="#2478bd"/><text x="194" y="143" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">FK</text>
+<rect x="250" y="124" width="34" height="24" rx="3" fill="url(#pkfk)"/><text x="294" y="143" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">PK + FK</text>
+<rect x="50" y="170" width="770" height="234" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="50" y="170" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="68" y="202" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">AppUser</text>
+<rect x="50" y="218" width="770" height="31" fill="#60a917" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="239" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#101510">UserID</text>
+<text x="806" y="239" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#101510">PK</text>
+<rect x="50" y="249" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="270" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">UserName</text>
+<rect x="50" y="280" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="301" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">Email</text>
+<rect x="50" y="311" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="332" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">PasswordHash</text>
+<rect x="50" y="342" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="363" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">CreatedAt</text>
+<rect x="50" y="373" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="394" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">AccountStatus</text>
+<rect x="50" y="428" width="770" height="172" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="50" y="428" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="68" y="460" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">UserProfile</text>
+<rect x="50" y="476" width="770" height="31" fill="#60a917" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="497" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#101510">ProfileID</text>
+<text x="806" y="497" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#101510">PK</text>
+<rect x="50" y="507" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="528" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">UserID</text>
+<text x="806" y="528" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#f2f2f2">FK, UNIQUE</text>
+<rect x="50" y="538" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="559" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">Bio</text>
+<rect x="50" y="569" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="590" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">AvatarURL</text>
+<rect x="50" y="624" width="770" height="141" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="50" y="624" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="68" y="656" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">UserConnection</text>
+<rect x="50" y="672" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="693" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">UserID</text>
+<text x="806" y="693" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="50" y="703" width="770" height="31" fill="#60a917" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="724" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#101510">Platform</text>
+<text x="806" y="724" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#101510">PK</text>
+<rect x="50" y="734" width="770" height="31" fill="#60a917" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="755" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#101510">ExternalUserName</text>
+<text x="806" y="755" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#101510">PK</text>
+<rect x="50" y="789" width="770" height="203" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="50" y="789" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="68" y="821" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">DiscordServer</text>
+<rect x="50" y="837" width="770" height="31" fill="#60a917" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="858" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#101510">ServerID</text>
+<text x="806" y="858" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#101510">PK</text>
+<rect x="50" y="868" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="889" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">ServerName</text>
+<rect x="50" y="899" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="920" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">CreatedAt</text>
+<rect x="50" y="930" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="951" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">Description</text>
+<rect x="50" y="961" width="770" height="31" fill="#2478bd" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="982" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#08131c">OwnerID</text>
+<text x="806" y="982" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#08131c">FK</text>
+<rect x="50" y="1016" width="770" height="203" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="50" y="1016" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="68" y="1048" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">ServerMember</text>
+<rect x="50" y="1064" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="1085" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ServerID</text>
+<text x="806" y="1085" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="50" y="1095" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="1116" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">UserID</text>
+<text x="806" y="1116" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="50" y="1126" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="1147" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">Nickname</text>
+<rect x="50" y="1157" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="1178" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">JoinedAt</text>
+<rect x="50" y="1188" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="1209" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">MemberStatus</text>
+<rect x="50" y="1243" width="770" height="203" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="50" y="1243" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="68" y="1275" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">ServerRole</text>
+<rect x="50" y="1291" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="1312" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ServerID</text>
+<text x="806" y="1312" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="50" y="1322" width="770" height="31" fill="#60a917" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="1343" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#101510">RoleNo</text>
+<text x="806" y="1343" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#101510">PK</text>
+<rect x="50" y="1353" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="1374" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">RoleName</text>
+<rect x="50" y="1384" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="1405" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">Color</text>
+<rect x="50" y="1415" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="1436" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">PermissionDescription</text>
+<rect x="50" y="1470" width="770" height="141" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="50" y="1470" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="68" y="1502" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">MemberRole</text>
+<rect x="50" y="1518" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="1539" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ServerID</text>
+<text x="806" y="1539" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="50" y="1549" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="1570" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">UserID</text>
+<text x="806" y="1570" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="50" y="1580" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="64" y="1601" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">RoleNo</text>
+<text x="806" y="1601" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="875" y="170" width="770" height="265" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="875" y="170" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="893" y="202" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">Channel</text>
+<rect x="875" y="218" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="239" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ServerID</text>
+<text x="1631" y="239" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="875" y="249" width="770" height="31" fill="#60a917" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="270" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#101510">ChannelNo</text>
+<text x="1631" y="270" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#101510">PK</text>
+<rect x="875" y="280" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="301" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">ChannelName</text>
+<rect x="875" y="311" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="332" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">CreatedAt</text>
+<rect x="875" y="342" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="363" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">DisplayPosition</text>
+<rect x="875" y="373" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="394" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">Kind</text>
+<rect x="875" y="404" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="425" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">ParentNo</text>
+<text x="1631" y="425" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#f2f2f2">FK, nullable</text>
+<rect x="875" y="459" width="770" height="110" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="875" y="459" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="893" y="491" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">CategoryChannel</text>
+<rect x="875" y="507" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="528" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ServerID</text>
+<text x="1631" y="528" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="875" y="538" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="559" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ChannelNo</text>
+<text x="1631" y="559" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="875" y="593" width="770" height="110" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="875" y="593" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="893" y="625" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">MessageChannel</text>
+<rect x="875" y="641" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="662" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ServerID</text>
+<text x="1631" y="662" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="875" y="672" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="693" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ChannelNo</text>
+<text x="1631" y="693" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="875" y="727" width="770" height="141" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="875" y="727" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="893" y="759" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">TextChannel</text>
+<rect x="875" y="775" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="796" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ServerID</text>
+<text x="1631" y="796" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="875" y="806" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="827" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ChannelNo</text>
+<text x="1631" y="827" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="875" y="837" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="858" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">SlowModeSeconds</text>
+<rect x="875" y="892" width="770" height="172" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="875" y="892" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="893" y="924" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">VoiceChannel</text>
+<rect x="875" y="940" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="961" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ServerID</text>
+<text x="1631" y="961" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="875" y="971" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="992" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ChannelNo</text>
+<text x="1631" y="992" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="875" y="1002" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1023" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">UserLimit</text>
+<rect x="875" y="1033" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1054" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">Bitrate</text>
+<rect x="875" y="1088" width="770" height="141" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="875" y="1088" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="893" y="1120" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">AnnouncementChannel</text>
+<rect x="875" y="1136" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1157" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ServerID</text>
+<text x="1631" y="1157" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="875" y="1167" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1188" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ChannelNo</text>
+<text x="1631" y="1188" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="875" y="1198" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1219" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">AllowFollow</text>
+<rect x="875" y="1253" width="770" height="234" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="875" y="1253" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="893" y="1285" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">Invitation</text>
+<rect x="875" y="1301" width="770" height="31" fill="#60a917" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1322" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#101510">InviteCode</text>
+<text x="1631" y="1322" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#101510">PK</text>
+<rect x="875" y="1332" width="770" height="31" fill="#2478bd" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1353" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#08131c">ServerID</text>
+<text x="1631" y="1353" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#08131c">FK</text>
+<rect x="875" y="1363" width="770" height="31" fill="#2478bd" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1384" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#08131c">CreatorID</text>
+<text x="1631" y="1384" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#08131c">FK</text>
+<rect x="875" y="1394" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1415" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">CreatedAt</text>
+<rect x="875" y="1425" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1446" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">ExpiresAt</text>
+<rect x="875" y="1456" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1477" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">MaxUses</text>
+<rect x="875" y="1511" width="770" height="203" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="875" y="1511" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="893" y="1543" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">CustomEmoji</text>
+<rect x="875" y="1559" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1580" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ServerID</text>
+<text x="1631" y="1580" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="875" y="1590" width="770" height="31" fill="#60a917" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1611" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#101510">EmojiNo</text>
+<text x="1631" y="1611" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#101510">PK</text>
+<rect x="875" y="1621" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1642" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">EmojiName</text>
+<rect x="875" y="1652" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1673" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">ImagePath</text>
+<rect x="875" y="1683" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="889" y="1704" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">CreatedAt</text>
+<rect x="1700" y="170" width="770" height="296" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="1700" y="170" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="1718" y="202" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">ChatMessage</text>
+<rect x="1700" y="218" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="239" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ServerID</text>
+<text x="2456" y="239" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="1700" y="249" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="270" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ChannelNo</text>
+<text x="2456" y="270" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="1700" y="280" width="770" height="31" fill="#60a917" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="301" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#101510">MessageNo</text>
+<text x="2456" y="301" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#101510">PK</text>
+<rect x="1700" y="311" width="770" height="31" fill="#2478bd" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="332" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#08131c">AuthorID</text>
+<text x="2456" y="332" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#08131c">FK</text>
+<rect x="1700" y="342" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="363" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">Body</text>
+<rect x="1700" y="373" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="394" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">SentAt</text>
+<rect x="1700" y="404" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="425" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">IsEdited</text>
+<rect x="1700" y="435" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="456" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">ReplyToNo</text>
+<text x="2456" y="456" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#f2f2f2">FK, nullable</text>
+<rect x="1700" y="490" width="770" height="265" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="1700" y="490" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="1718" y="522" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">Attachment</text>
+<rect x="1700" y="538" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="559" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ServerID</text>
+<text x="2456" y="559" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="1700" y="569" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="590" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ChannelNo</text>
+<text x="2456" y="590" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="1700" y="600" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="621" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">MessageNo</text>
+<text x="2456" y="621" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="1700" y="631" width="770" height="31" fill="#60a917" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="652" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#101510">FileNo</text>
+<text x="2456" y="652" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#101510">PK</text>
+<rect x="1700" y="662" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="683" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">FileName</text>
+<rect x="1700" y="693" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="714" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">StoragePath</text>
+<rect x="1700" y="724" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="745" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">FileType</text>
+<rect x="1700" y="779" width="770" height="79" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="1700" y="779" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="1718" y="811" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">ReactionType</text>
+<rect x="1700" y="827" width="770" height="31" fill="#60a917" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="848" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#101510">Code</text>
+<text x="2456" y="848" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#101510">PK</text>
+<rect x="1700" y="882" width="770" height="234" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="1700" y="882" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="1718" y="914" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">Reaction</text>
+<rect x="1700" y="930" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="951" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ServerID</text>
+<text x="2456" y="951" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="1700" y="961" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="982" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">ChannelNo</text>
+<text x="2456" y="982" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="1700" y="992" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="1013" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">MessageNo</text>
+<text x="2456" y="1013" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="1700" y="1023" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="1044" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">UserID</text>
+<text x="2456" y="1044" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="1700" y="1054" width="770" height="31" fill="url(#pkfk)" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="1075" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#111820">Code</text>
+<text x="2456" y="1075" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#111820">PK, FK</text>
+<rect x="1700" y="1085" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="1106" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">ReactedAt</text>
+<rect x="1700" y="1140" width="770" height="234" rx="2" fill="#141414" stroke="#c7c7c7" stroke-width="2"/>
+<rect x="1700" y="1140" width="770" height="48" fill="#202328" stroke="#c7c7c7" stroke-width="2"/>
+<text x="1718" y="1172" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f4">Invitation</text>
+<rect x="1700" y="1188" width="770" height="31" fill="#60a917" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="1209" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#101510">InviteCode</text>
+<text x="2456" y="1209" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#101510">PK</text>
+<rect x="1700" y="1219" width="770" height="31" fill="#2478bd" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="1240" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#08131c">ServerID</text>
+<text x="2456" y="1240" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#08131c">FK</text>
+<rect x="1700" y="1250" width="770" height="31" fill="#2478bd" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="1271" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#08131c">CreatorID</text>
+<text x="2456" y="1271" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#08131c">FK</text>
+<rect x="1700" y="1281" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="1302" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">CreatedAt</text>
+<rect x="1700" y="1312" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="1333" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">ExpiresAt</text>
+<rect x="1700" y="1343" width="770" height="31" fill="#202020" stroke="#53565b" stroke-width="1"/>
+<text x="1714" y="1364" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#f2f2f2">MaxUses</text>
+<text x="50" y="1980" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#d7d7d7">Channel.ParentNo targets CategoryChannel in the same server; category rows have ParentNo = NULL. MessageChannel contains only Text and Announcement channel keys. Reaction has three FKs; its Message FK uses all three message key columns.</text>
 </svg>
