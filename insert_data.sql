@@ -1,10 +1,10 @@
-﻿-- Nạp bộ dữ liệu minh họa, có hiệu lực sau COMMIT. Chạy sau project.sql.
+﻿-- Nạp bộ dữ liệu minh họa, chạy sau project.sql và chỉ chạy một lần.
+-- Không dùng transaction tường minh. Nếu lỗi giữa chừng, xóa DiscordPart1,
+-- rồi chạy lại project.sql và file này để nạp lại từ đầu.
 USE DiscordPart1;
 GO
-SET XACT_ABORT ON;
 IF DB_NAME() <> N'DiscordPart1' THROW 51101, N'Sai cơ sở dữ liệu.', 1;
 BEGIN TRY
-    BEGIN TRANSACTION;
     IF EXISTS (SELECT 1 FROM dbo.AppUser WHERE UserID BETWEEN 1 AND 6)
         THROW 51102, N'Mã người dùng mẫu đã tồn tại. Bộ dữ liệu chỉ cần nạp một lần.', 1;
 
@@ -82,9 +82,7 @@ BEGIN TRY
     INSERT dbo.CustomEmoji (ServerID,EmojiNo,EmojiName,ImagePath,CreatedAt) VALUES
       (10,1,N'sql_ok',N'/emoji/sql_ok.png','2026-11-11T10:00:00'),
       (20,1,N'gg',N'/emoji/gg.png','2026-11-12T10:00:00');
-    COMMIT TRANSACTION;
 END TRY
 BEGIN CATCH
-    IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;
     THROW;
 END CATCH;

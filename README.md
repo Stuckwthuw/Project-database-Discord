@@ -14,9 +14,8 @@
 ## Chạy trong SQL Server Management Studio
 
 1. Kết nối một SQL Server 2016 trở lên bằng tài khoản được tạo CSDL. Mở [project.sql](project.sql), chạy toàn bộ file trên một kết nối. Script yêu cầu tên DiscordPart1 còn trống và cấu hình nested triggers được bật.
-2. Chạy [insert_data.sql](insert_data.sql) một lần. Trigger tự tạo tư cách thành viên cho chủ sở hữu, kênh văn bản đầu tiên và bản ghi chuyên biệt của mỗi kênh.
+2. Chạy [insert_data.sql](insert_data.sql) đúng một lần. Script không dùng transaction tường minh; nếu lỗi giữa chừng, dữ liệu do các lệnh đã thành công vẫn còn. Muốn nạp lại từ đầu, xóa DiscordPart1 rồi chạy lại bước 1 và file này. Trigger tự tạo tư cách thành viên cho chủ sở hữu, kênh văn bản đầu tiên và bản ghi chuyên biệt của mỗi kênh.
 3. Chạy [queries.sql](queries.sql). Đối chiếu 12 tập kết quả bên dưới.
-4. Chạy [verify.sql](verify.sql) trên bộ dữ liệu vừa nạp. Các phép thử ghi dữ liệu đều dùng giao dịch có rollback. Kết quả cuối liệt kê từng quy tắc được kiểm tra.
 
 ## Đối chiếu kết quả truy vấn
 
@@ -45,6 +44,6 @@
 
 ## Phạm vi kiểm tra
 
-Bốn file SQL và phần định nghĩa của 8 trigger đã vượt qua kiểm tra cú pháp bằng Microsoft ScriptDom cho SQL Server 2016. Kết quả của 12 truy vấn được đối chiếu bằng cách chạy dữ liệu mẫu và truy vấn trên SQLite sau khi chuyển cú pháp tương ứng. Phiên làm việc chưa kết nối được với SQL Server để chạy toàn bộ script và kiểm tra hành vi trigger trên máy chủ. File verify.sql cung cấp các phép thử cho bước đó.
+Ba file SQL còn lại là `project.sql`, `insert_data.sql` và `queries.sql`. Kết quả của 12 truy vấn được đối chiếu bằng cách chạy dữ liệu mẫu và truy vấn trên SQLite sau khi chuyển cú pháp tương ứng. Phiên làm việc chưa kết nối được với SQL Server để chạy toàn bộ script và kiểm tra hành vi trigger trên máy chủ.
 
 Cấu trúc bài tham khảo [QuangVinh2512/project_database](https://github.com/QuangVinh2512/project_database). Nội dung và dữ liệu minh họa được xây dựng theo ERD Discord đính kèm.
