@@ -59,7 +59,7 @@ CREATE TABLE dbo.HoldsRole (
     FOREIGN KEY (ServerID, RoleNo) REFERENCES dbo.[Role](ServerID, RoleNo)
 );
 -- Số thứ tự của kênh là cục bộ trong server. C, T, V, A lần lượt là
--- danh mục, văn bản, thoại, thông báo. Category có thể nằm dưới category khác.
+-- danh mục, văn bản, thoại, thông báo. Category không có category cha.
 CREATE TABLE dbo.Channel (
     ServerID int NOT NULL REFERENCES dbo.[Server](ServerID),
     ChannelNo int NOT NULL,
@@ -69,6 +69,7 @@ CREATE TABLE dbo.Channel (
     Kind char(1) NOT NULL CHECK (Kind IN ('C','T','V','A')),
     ParentNo int NULL,
     PRIMARY KEY (ServerID, ChannelNo),
+    CONSTRAINT CK_Channel_CategoryHasNoParent CHECK (Kind <> 'C' OR ParentNo IS NULL),
     CHECK (ParentNo IS NULL OR ParentNo <> ChannelNo)
 );
 CREATE TABLE dbo.CategoryChannel (

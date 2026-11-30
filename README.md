@@ -51,4 +51,5 @@ Part 2: Nguyễn Đình Trường Giang + Trần Quang Huy
 - Các khóa chính theo phần gạch dưới trong ảnh mô hình quan hệ, với một hiệu chỉnh ở `ConnectedAccounts`. Ảnh chỉ gạch dưới `UserID`. SQL dùng PK `(UserID, Platform, ExternalUserName)` để một user có thể lưu nhiều tài khoản ngoài, kể cả trên cùng nền tảng.
 - Mỗi user có thể có 0 hoặc 1 hồ sơ. Sơ đồ Chen yêu cầu mỗi hồ sơ thuộc đúng một user. Trong SQL, FK `User.ProfileID` và chỉ mục duy nhất ngăn hai user dùng chung hồ sơ, nhưng vẫn cho phép hồ sơ chưa gắn với user.
 - Các số vai trò, emoji và kênh có phạm vi trong server. Số tin có phạm vi trong kênh, số tệp có phạm vi trong tin. Cùng một số có thể xuất hiện ở nhiều phạm vi.
+- Chỉ category channel được làm cha. Category channel luôn ở gốc và không có cha; mọi channel con nằm trong cùng server với category cha.
 - Mỗi kênh thuộc đúng một trong bốn loại và giữ loại đã chọn khi tạo. Thành viên có thể dùng nhiều loại cảm xúc trên một tin, mỗi loại một lần. Danh mục ReactionType và emoji riêng của server là hai đối tượng riêng theo ERD.

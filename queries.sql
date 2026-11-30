@@ -58,7 +58,7 @@ WHERE NOT EXISTS (SELECT 1 FROM dbo.[Message] m WHERE m.ServerID=sm.ServerID AND
 ORDER BY sm.ServerID,sm.UserID;
 
 -- Phần IV · Truy vấn nghiệp vụ nâng cao
--- Q10. Self join: liệt kê các kênh nằm trong danh mục HỌC TẬP.
+-- Q10. Self join: liệt kê các channel con trực tiếp của danh mục HỌC TẬP.
 SELECT child.ServerID,child.ChannelNo,child.ChannelName,child.ParentNo
 FROM dbo.Channel AS parent
 JOIN dbo.Channel AS child
