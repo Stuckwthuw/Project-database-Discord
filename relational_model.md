@@ -67,6 +67,7 @@ Tên bảng trong ảnh được dùng làm tên SQL: `User`, `Server`, `Role`, 
 - SQL đặt FK `User.ProfileID` theo ảnh mô hình quan hệ. Cột này cho phép `NULL` và có chỉ mục duy nhất trên các giá trị khác `NULL`. Do đó, mỗi user có tối đa một hồ sơ và mỗi hồ sơ được tối đa một user tham chiếu. Sơ đồ Chen yêu cầu mỗi hồ sơ thuộc đúng một user, còn DDL cho phép tạo hồ sơ trước khi gắn với user. `Role` không có `ProfileID`.
 - `ParentCategorySVID` và `ParentCategoryCNNO` trong ảnh được triển khai bằng `ServerID` hiện có cùng `ParentNo`; như vậy vẫn tạo FK ghép tới Category trong cùng server mà không lặp ServerID. Category luôn có `ParentNo = NULL`; chỉ channel không phải category mới được gắn vào category.
 - Ảnh ghi khóa cha của Message bằng server, channel và message number. Vì quy tắc yêu cầu reply ở cùng channel, SQL lưu `ParentMessageNo`; `ServerID` và `ChannelNo` hiện tại hoàn tất FK ghép tự tham chiếu, tránh lặp các thành phần khóa.
+- Tin trả lời phải trỏ đến tin có `SentAt` sớm hơn. Sau khi tạo tin, `ParentMessageNo` và `SentAt` không được đổi; nội dung tin và trạng thái chỉnh sửa vẫn có thể cập nhật.
 - `MessageChannel` có sẵn trong ảnh và làm quan hệ cha chung cho Text và Announcement.
 - Các tổ hợp tên và thông tin tài khoản, server hoặc kênh chỉ cần ràng buộc duy nhất khi có quy tắc nghiệp vụ tương ứng. Ba tổ hợp đã đối chiếu với DDL được liệt kê trong [phần điều chỉnh của báo cáo chuẩn hóa](normalization.md#điều-chỉnh-để-bản-sql-khớp-erd-và-giữ-chuẩn-hóa).
 

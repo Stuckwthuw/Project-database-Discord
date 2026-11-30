@@ -185,22 +185,6 @@ BEGIN
         )
     ) THROW 51001, N'Cộng đồng phải có ít nhất một kênh.', 1;
 
-    IF EXISTS (SELECT 1 FROM inserted WHERE ParentNo IS NOT NULL)
-    BEGIN
-        DECLARE @cycle bit = 0;
-        ;WITH Walk AS (
-            SELECT ServerID, ParentNo, CAST(CONCAT('/',ChannelNo,'/') AS varchar(max)) AS Seen, 0 AS Cyclic
-            FROM inserted WHERE ParentNo IS NOT NULL
-            UNION ALL
-            SELECT w.ServerID, c.ParentNo, CAST(CONCAT(w.Seen,c.ChannelNo,'/') AS varchar(max)),
-                   CASE WHEN CHARINDEX(CONCAT('/',c.ChannelNo,'/'),w.Seen)>0 THEN 1 ELSE 0 END
-            FROM Walk w JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
-                ON c.ServerID=w.ServerID AND c.ChannelNo=w.ParentNo
-            WHERE w.Cyclic=0
-        )
-        SELECT TOP (1) @cycle=1 FROM Walk WHERE Cyclic=1 OPTION (MAXRECURSION 0);
-        IF @cycle=1 THROW 51002, N'Cây danh mục có chu trình.', 1;
-    END;
 END
 GO
 
@@ -308,27 +292,42 @@ END
 GO
 
 
+-- Reply trỏ về tin cũ; khóa, thời điểm gửi và quan hệ reply cố định sau khi tạo.
 CREATE TRIGGER dbo.MessageIntegrity ON dbo.[Message] AFTER INSERT, UPDATE AS
 BEGIN
     SET NOCOUNT ON;
     IF EXISTS (
+        SELECT 1 FROM deleted d
+        WHERE NOT EXISTS (
+            SELECT 1 FROM inserted i
+            WHERE i.ServerID=d.ServerID AND i.ChannelNo=d.ChannelNo AND i.MessageNo=d.MessageNo
+        )
+    ) THROW 51009, N'Không thể thay đổi khóa của tin nhắn.', 1;
+    IF EXISTS (
+        SELECT 1 FROM inserted i JOIN deleted d
+          ON i.ServerID=d.ServerID AND i.ChannelNo=d.ChannelNo AND i.MessageNo=d.MessageNo
+        WHERE (i.ParentMessageNo IS NULL AND d.ParentMessageNo IS NOT NULL)
+           OR (i.ParentMessageNo IS NOT NULL AND d.ParentMessageNo IS NULL)
+           OR i.ParentMessageNo<>d.ParentMessageNo
+    ) THROW 51010, N'Không thể thay đổi tin nhắn được trả lời sau khi tạo.', 1;
+    IF EXISTS (
+        SELECT 1 FROM inserted i JOIN deleted d
+          ON i.ServerID=d.ServerID AND i.ChannelNo=d.ChannelNo AND i.MessageNo=d.MessageNo
+        WHERE i.SentAt<>d.SentAt
+    ) THROW 51011, N'Không thể thay đổi thời điểm gửi sau khi tạo.', 1;
+    IF EXISTS (
         SELECT 1 FROM inserted i JOIN dbo.Channel c ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo
         WHERE c.Kind NOT IN ('T','A')
     ) THROW 51005, N'Chỉ kênh văn bản và kênh thông báo nhận tin nhắn.', 1;
-    IF NOT EXISTS (SELECT 1 FROM inserted WHERE ParentMessageNo IS NOT NULL) RETURN;
-    DECLARE @cycle bit = 0;
-    ;WITH Walk AS (
-        SELECT ServerID, ChannelNo, ParentMessageNo,
-               CAST(CONCAT('/',MessageNo,'/') AS varchar(max)) AS Seen, 0 AS Cyclic
-        FROM inserted WHERE ParentMessageNo IS NOT NULL
-        UNION ALL
-        SELECT w.ServerID, w.ChannelNo, m.ParentMessageNo, CAST(CONCAT(w.Seen,m.MessageNo,'/') AS varchar(max)),
-               CASE WHEN CHARINDEX(CONCAT('/',m.MessageNo,'/'),w.Seen)>0 THEN 1 ELSE 0 END
-        FROM Walk w JOIN dbo.[Message] m WITH (UPDLOCK,HOLDLOCK)
-          ON m.ServerID=w.ServerID AND m.ChannelNo=w.ChannelNo AND m.MessageNo=w.ParentMessageNo
-        WHERE w.Cyclic=0
-    )
-    SELECT TOP (1) @cycle=1 FROM Walk WHERE Cyclic=1 OPTION (MAXRECURSION 0);
-    IF @cycle=1 THROW 51006, N'Chuỗi trả lời có chu trình.', 1;
+    IF EXISTS (
+        SELECT 1
+        FROM inserted reply
+        JOIN dbo.[Message] parent
+          ON parent.ServerID=reply.ServerID
+         AND parent.ChannelNo=reply.ChannelNo
+         AND parent.MessageNo=reply.ParentMessageNo
+        WHERE reply.ParentMessageNo IS NOT NULL
+          AND parent.SentAt>=reply.SentAt
+    ) THROW 51006, N'Tin nhắn chỉ có thể trả lời tin được gửi trước đó.', 1;
 END
 GO
