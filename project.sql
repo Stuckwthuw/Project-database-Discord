@@ -1,21 +1,10 @@
 ﻿-- Part 1 | Discord Community Database | SQL Server 2016+
 -- Chạy toàn bộ file trên một kết nối SSMS. Dùng CSDL mới tên DiscordPart1.
-EXEC sys.sp_set_session_context @key=N'DiscordLabNew', @value=NULL;
-IF DB_ID(N'DiscordPart1') IS NOT NULL
-    THROW 51000, N'CSDL DiscordPart1 đã tồn tại. Hãy dùng một tên CSDL mới.', 1;
 EXEC(N'CREATE DATABASE DiscordPart1');
-EXEC sys.sp_set_session_context @key=N'DiscordLabNew', @value=1;
 GO
 USE DiscordPart1;
 GO
--- SSMS vẫn gửi batch sau khi batch trước lỗi. Chỉ khởi tạo khi kết nối vừa
--- tạo CSDL trong chính lần chạy này (dấu phiên được đặt ở batch đầu).
--- Khởi tạo chạy tuần tự, không dùng transaction. Nếu lỗi giữa chừng, xóa DiscordPart1 rồi chạy lại.
-IF ISNULL(TRY_CONVERT(int,SESSION_CONTEXT(N'DiscordLabNew')),0) <> 1 OR DB_NAME() <> N'DiscordPart1'
-    THROW 51000, N'Dừng khởi tạo vì phiên này chưa tạo đúng CSDL mới.', 1;
-EXEC sys.sp_set_session_context @key=N'DiscordLabNew', @value=NULL;
-IF EXISTS (SELECT 1 FROM sys.configurations WHERE name=N'nested triggers' AND value_in_use=0)
-    THROW 51000, N'Bài thực hành dùng cấu hình nested triggers = 1 của SQL Server.', 1;
+-- Khởi tạo chạy tuần tự.  Nếu lỗi giữa chừng, xóa DiscordPart1 rồi chạy lại.
 
 CREATE TABLE dbo.[User] (
     UserID int PRIMARY KEY,
