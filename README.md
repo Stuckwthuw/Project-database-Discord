@@ -2,6 +2,18 @@
 
 **Đề tài** là quản lý các cộng đồng Discord. Một người dùng có thể tham gia nhiều server với nickname và vai trò riêng. Trong mỗi server, các kênh tổ chức hội thoại, tệp và cảm xúc. Hai cộng đồng mẫu là **Lớp CSDL** và **CLB Game**. Bình tham gia cả hai, nên có thể dùng chính dữ liệu của Bình để giải thích vì sao khóa thành viên cần cả ServerID và UserID.
 
+## Thành Viên Nhóm
+
+Lê Văn Hoàng Hiếu - N24DECE018
+Đào Hải Dương - N24DECE014
+Nguyễn Đình Trường Giang - N24DECE015
+Trần Quang Huy - N24DECE022
+
+## Nhiệm Vụ và Phân Công
+
+Part 1 : Đào Hải Dương + Lê Văn Hoàng Hiếu
+Part 2: Nguyễn Đình Trường Giang + Trần Quang Huy
+
 ## Nội dung bài nộp
 
 1. **Thiết kế khái niệm.** [Sơ đồ Chen](Chen_ERD.drawio.png).
@@ -20,7 +32,7 @@
 ## Đối chiếu kết quả truy vấn
 
 | Câu | Nội dung | Kết quả trên dữ liệu mẫu |
-|---|---|---|
+| --- | --- | --- |
 | Q01 | Tài khoản và hồ sơ tùy chọn | 6 tài khoản, 3 tài khoản có hồ sơ |
 | Q02 | Tài khoản ngoài của An | GitHub và Steam |
 | Q03 | Nickname và vai trò của Bình | 2 vai trò ở Lớp CSDL, 1 dòng ở CLB Game với vai trò NULL |
