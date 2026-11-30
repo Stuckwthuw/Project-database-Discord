@@ -5,11 +5,11 @@
 ## Nội dung bài nộp
 
 1. **Thiết kế khái niệm.** [Sơ đồ Chen](Chen_ERD.drawio.png).
-2. **Chuyển sang quan hệ.** [Relational model](Relational_Model.png), [ánh xạ thực thể, liên kết, PK, AK và FK](relational_model.md) và [bản xem dạng SVG](Relational_Schema.svg). Tài liệu ánh xạ liệt kê từng FK ghép theo đúng thứ tự cột.
+2. **Chuyển sang quan hệ.** Xem [mô hình quan hệ hiện tại](Relational_Model.png) và [tài liệu ánh xạ khóa chính, khóa ngoại](relational_model.md) để đối chiếu với SQL. Repo cũng lưu [sơ đồ SVG của phiên bản cũ](Relational_Schema.svg).
 3. **Cài đặt trong SQL Server.** [project.sql](project.sql) tạo cơ sở dữ liệu DiscordPart1, 19 bảng, các khóa và trigger.
 4. **Nạp dữ liệu.** [insert_data.sql](insert_data.sql) nạp dữ liệu vào đủ 19 bảng. Có 6 tài khoản, 2 server, 7 lượt tham gia, 11 kênh, 8 tin nhắn và 5 lượt thả cảm xúc.
 5. **Khai thác dữ liệu.** [queries.sql](queries.sql) gồm 12 câu hỏi và truy vấn tương ứng.
-6. **Chuẩn hóa.** [normalization.md](normalization.md) trình bày các phụ thuộc hàm, minh họa phân rã qua 1NF, 2NF, 3NF và kết luận cho từng bảng.
+6. **Chuẩn hóa.** Báo cáo trình bày khóa của 19 quan hệ và đánh giá đến 3NF theo các phụ thuộc hàm đã nêu. [Báo cáo chuẩn hóa](normalization.md)
 
 ## Chạy trong SQL Server Management Studio
 
@@ -36,7 +36,7 @@
 
 ## Quy ước thiết kế
 
-- Các thuộc tính gạch dưới trong relational model tạo PK như được liệt kê trong [relational_model.md](relational_model.md). `User.ProfileID` là FK tùy chọn và unique tới `UserProfile.ProfileID`, thể hiện quan hệ 1:1. `ConnectedAccounts` dùng khóa ghép (`UserID`, `Platform`, `ExternalUserName`) để một User có thể lưu nhiều tài khoản ngoài.
+- Các khóa chính theo phần gạch dưới trong ảnh mô hình quan hệ, với một hiệu chỉnh ở `ConnectedAccounts`. Ảnh chỉ gạch dưới `UserID`. SQL dùng PK `(UserID, Platform, ExternalUserName)` để một user có thể lưu nhiều tài khoản ngoài, kể cả trên cùng nền tảng.
+- Mỗi user có thể có 0 hoặc 1 hồ sơ. Sơ đồ Chen yêu cầu mỗi hồ sơ thuộc đúng một user. Trong SQL, FK `User.ProfileID` và chỉ mục duy nhất ngăn hai user dùng chung hồ sơ, nhưng vẫn cho phép hồ sơ chưa gắn với user.
 - Các số vai trò, emoji và kênh có phạm vi trong server. Số tin có phạm vi trong kênh, số tệp có phạm vi trong tin. Cùng một số có thể xuất hiện ở nhiều phạm vi.
-- Mỗi tài khoản ngoài của User là một dòng trong `ConnectedAccounts`; cùng user có thể lưu nhiều tài khoản, kể cả trên cùng một nền tảng.
 - Mỗi kênh thuộc đúng một trong bốn loại và giữ loại đã chọn khi tạo. Thành viên có thể dùng nhiều loại cảm xúc trên một tin, mỗi loại một lần. Danh mục ReactionType và emoji riêng của server là hai đối tượng riêng theo ERD.
