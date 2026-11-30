@@ -58,27 +58,23 @@ WHERE NOT EXISTS (SELECT 1 FROM dbo.[Message] m WHERE m.ServerID=sm.ServerID AND
 ORDER BY sm.ServerID,sm.UserID;
 
 -- Phần IV · Truy vấn nghiệp vụ nâng cao
--- Q10. Liệt kê các kênh nằm trong danh mục HỌC TẬP.
-;WITH Tree AS (
-    SELECT ServerID,ChannelNo,ChannelName,ParentNo,1 AS Depth
-    FROM dbo.Channel WHERE ServerID=10 AND ParentNo=2
-    UNION ALL
-    SELECT c.ServerID,c.ChannelNo,c.ChannelName,c.ParentNo,t.Depth+1
-    FROM dbo.Channel c JOIN Tree t ON c.ServerID=t.ServerID AND c.ParentNo=t.ChannelNo
-)
-SELECT ChannelNo,ChannelName,ParentNo,Depth FROM Tree ORDER BY Depth,ChannelNo
-OPTION (MAXRECURSION 0);
+-- Q10. Self join: liệt kê các kênh nằm trong danh mục HỌC TẬP.
+SELECT child.ServerID,child.ChannelNo,child.ChannelName,child.ParentNo
+FROM dbo.Channel AS parent
+JOIN dbo.Channel AS child
+    ON child.ServerID=parent.ServerID AND child.ParentNo=parent.ChannelNo
+WHERE parent.ServerID=10 AND parent.ChannelNo=2
+ORDER BY child.ChannelNo;
 
--- Q11. Xếp hạng tin theo số reaction trong từng server, đồng hạng nếu bằng nhau.
-;WITH Totals AS (
-    SELECT m.ServerID,m.ChannelNo,m.MessageNo,COUNT(r.UserID) AS Reactions
-    FROM dbo.[Message] m LEFT JOIN dbo.ReactsWith r
-        ON r.ServerID=m.ServerID AND r.ChannelNo=m.ChannelNo AND r.MessageNo=m.MessageNo
-    GROUP BY m.ServerID,m.ChannelNo,m.MessageNo
-)
-SELECT ServerID,ChannelNo,MessageNo,Reactions,
-       DENSE_RANK() OVER (PARTITION BY ServerID ORDER BY Reactions DESC) AS Position
-FROM Totals ORDER BY ServerID,Position,ChannelNo,MessageNo;
+-- Q11. Truy vấn con tương quan: đếm reaction riêng cho từng tin nhắn.
+SELECT currentMessage.ServerID,currentMessage.ChannelNo,currentMessage.MessageNo,
+       (SELECT COUNT(*)
+        FROM dbo.ReactsWith AS reaction
+        WHERE reaction.ServerID=currentMessage.ServerID
+          AND reaction.ChannelNo=currentMessage.ChannelNo
+          AND reaction.MessageNo=currentMessage.MessageNo) AS Reactions
+FROM dbo.[Message] AS currentMessage
+ORDER BY currentMessage.ServerID,currentMessage.ChannelNo,currentMessage.MessageNo;
 
 -- Q12. Lời mời trong thời hạn tại trưa 26/11/2026. ERD chỉ lưu giới hạn MaxUses.
 SELECT i.InviteCode,s.ServerName,sm.Nickname AS Creator,i.ExpiresAt,i.MaxUses
