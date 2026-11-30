@@ -180,7 +180,7 @@ BEGIN
 
     IF EXISTS (
         SELECT 1 FROM deleted d WHERE NOT EXISTS (
-            SELECT 1 FROM dbo.Channel c WITH (UPDLOCK,HOLDLOCK) WHERE c.ServerID=d.ServerID
+            SELECT 1 FROM dbo.Channel c WHERE c.ServerID=d.ServerID
         )
     ) THROW 51001, N'Cộng đồng phải có ít nhất một kênh.', 1;
 
@@ -193,10 +193,10 @@ GO
 CREATE TRIGGER dbo.ProtectCategoryChannel ON dbo.CategoryChannel AFTER INSERT, UPDATE, DELETE AS
 BEGIN
     SET NOCOUNT ON;
-    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
+    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c
                ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind<>'C')
         THROW 51008, N'Sai loại kênh cha.', 1;
-    IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
+    IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c
                ON c.ServerID=d.ServerID AND c.ChannelNo=d.ChannelNo
                WHERE NOT EXISTS (SELECT 1 FROM dbo.CategoryChannel s
                    WHERE s.ServerID=d.ServerID AND s.ChannelNo=d.ChannelNo))
@@ -207,10 +207,10 @@ GO
 CREATE TRIGGER dbo.ProtectMessageChannel ON dbo.MessageChannel AFTER INSERT, UPDATE, DELETE AS
 BEGIN
     SET NOCOUNT ON;
-    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
+    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c
                ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind NOT IN ('T','A'))
         THROW 51008, N'MessageChannel chỉ gồm text và announcement channel.', 1;
-    IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
+    IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c
                ON c.ServerID=d.ServerID AND c.ChannelNo=d.ChannelNo
                WHERE NOT EXISTS (SELECT 1 FROM dbo.MessageChannel s
                    WHERE s.ServerID=d.ServerID AND s.ChannelNo=d.ChannelNo))
@@ -222,10 +222,10 @@ GO
 CREATE TRIGGER dbo.ProtectTextChannel ON dbo.TextChannel AFTER INSERT, UPDATE, DELETE AS
 BEGIN
     SET NOCOUNT ON;
-    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
+    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c
                ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind<>'T')
         THROW 51008, N'Sai loại kênh cha.', 1;
-    IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
+    IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c
                ON c.ServerID=d.ServerID AND c.ChannelNo=d.ChannelNo
                WHERE NOT EXISTS (SELECT 1 FROM dbo.TextChannel s
                    WHERE s.ServerID=d.ServerID AND s.ChannelNo=d.ChannelNo))
@@ -236,10 +236,10 @@ GO
 CREATE TRIGGER dbo.ProtectVoiceChannel ON dbo.VoiceChannel AFTER INSERT, UPDATE, DELETE AS
 BEGIN
     SET NOCOUNT ON;
-    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
+    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c
                ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind<>'V')
         THROW 51008, N'Sai loại kênh cha.', 1;
-    IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
+    IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c
                ON c.ServerID=d.ServerID AND c.ChannelNo=d.ChannelNo
                WHERE NOT EXISTS (SELECT 1 FROM dbo.VoiceChannel s
                    WHERE s.ServerID=d.ServerID AND s.ChannelNo=d.ChannelNo))
@@ -250,10 +250,10 @@ GO
 CREATE TRIGGER dbo.ProtectAnnouncementChannel ON dbo.AnnouncementChannel AFTER INSERT, UPDATE, DELETE AS
 BEGIN
     SET NOCOUNT ON;
-    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
+    IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c
                ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind<>'A')
         THROW 51008, N'Sai loại kênh cha.', 1;
-    IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
+    IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c
                ON c.ServerID=d.ServerID AND c.ChannelNo=d.ChannelNo
                WHERE NOT EXISTS (SELECT 1 FROM dbo.AnnouncementChannel s
                    WHERE s.ServerID=d.ServerID AND s.ChannelNo=d.ChannelNo))
@@ -268,7 +268,7 @@ BEGIN
     IF EXISTS (
         SELECT 1 FROM inserted i
         WHERE NOT EXISTS (
-            SELECT 1 FROM dbo.Joins j WITH (UPDLOCK,HOLDLOCK)
+            SELECT 1 FROM dbo.Joins j
             WHERE j.ServerID=i.ServerID AND j.UserID=i.UserID
         )
     ) THROW 51012, N'Người giữ role phải là thành viên của server đó.', 1;
@@ -281,7 +281,7 @@ BEGIN
     IF EXISTS (
         SELECT 1 FROM inserted i
         WHERE NOT EXISTS (
-            SELECT 1 FROM dbo.Joins j WITH (UPDLOCK,HOLDLOCK)
+            SELECT 1 FROM dbo.Joins j
             WHERE j.ServerID=i.ServerID AND j.UserID=i.UserID
         )
     ) THROW 51013, N'Người thả reaction phải là thành viên của server đó.', 1;
@@ -294,7 +294,7 @@ BEGIN
     IF EXISTS (
         SELECT 1 FROM inserted i
         WHERE NOT EXISTS (
-            SELECT 1 FROM dbo.Joins j WITH (UPDLOCK,HOLDLOCK)
+            SELECT 1 FROM dbo.Joins j
             WHERE j.ServerID=i.ServerID AND j.UserID=i.UserID
         )
     ) THROW 51014, N'Người tạo invitation phải là thành viên của server đó.', 1;
@@ -310,7 +310,7 @@ BEGIN
                CASE WHEN d.ServerID IS NULL THEN i.CreatedAt ELSE SYSDATETIME() END,N'Active'
         FROM inserted i JOIN dbo.[User] u ON i.OwnerID=u.UserID
         LEFT JOIN deleted d ON d.ServerID=i.ServerID
-        WHERE NOT EXISTS (SELECT 1 FROM dbo.Joins m WITH (UPDLOCK,HOLDLOCK)
+        WHERE NOT EXISTS (SELECT 1 FROM dbo.Joins m
                           WHERE m.ServerID=i.ServerID AND m.UserID=i.OwnerID);
     INSERT dbo.Channel (ServerID,ChannelNo,ChannelName,CreatedAt,DisplayPosition,Kind)
         SELECT i.ServerID,1,N'chung',i.CreatedAt,0,'T' FROM inserted i
@@ -318,15 +318,29 @@ BEGIN
 END
 GO
 
-CREATE TRIGGER dbo.KeepOwnerInJoins ON dbo.Joins AFTER DELETE, UPDATE AS
+CREATE TRIGGER dbo.JoinsMembershipIntegrity ON dbo.Joins AFTER DELETE, UPDATE AS
 BEGIN
     SET NOCOUNT ON;
     IF EXISTS (
-        SELECT 1 FROM deleted d JOIN dbo.[Server] c WITH (UPDLOCK,HOLDLOCK)
+        SELECT 1 FROM deleted d JOIN dbo.[Server] c
             ON c.ServerID=d.ServerID AND c.OwnerID=d.UserID
-        WHERE NOT EXISTS (SELECT 1 FROM dbo.Joins m WITH (UPDLOCK,HOLDLOCK)
+        WHERE NOT EXISTS (SELECT 1 FROM dbo.Joins m
                           WHERE m.ServerID=d.ServerID AND m.UserID=d.UserID)
     ) THROW 51004, N'Chủ sở hữu phải là thành viên của server.', 1;
+
+    DELETE FROM dbo.HoldsRole
+    WHERE EXISTS (
+        SELECT 1
+        FROM deleted
+        WHERE deleted.ServerID = dbo.HoldsRole.ServerID
+          AND deleted.UserID = dbo.HoldsRole.UserID
+    )
+    AND NOT EXISTS (
+        SELECT 1
+        FROM dbo.Joins
+        WHERE dbo.Joins.ServerID = dbo.HoldsRole.ServerID
+          AND dbo.Joins.UserID = dbo.HoldsRole.UserID
+    );
 END
 GO
 
@@ -343,7 +357,7 @@ BEGIN
     IF EXISTS (
         SELECT 1 FROM inserted i
         WHERE NOT EXISTS (
-            SELECT 1 FROM dbo.Joins j WITH (UPDLOCK,HOLDLOCK)
+            SELECT 1 FROM dbo.Joins j
             WHERE j.ServerID=i.ServerID AND j.UserID=i.SenderID
         )
     ) THROW 51016, N'Tác giả tin nhắn phải là thành viên của server đó.', 1;
