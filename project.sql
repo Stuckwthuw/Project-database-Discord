@@ -328,12 +328,18 @@ BEGIN
                           WHERE m.ServerID=d.ServerID AND m.UserID=d.UserID)
     ) THROW 51004, N'Chủ sở hữu phải là thành viên của server.', 1;
 
-    DELETE hr
-    FROM dbo.HoldsRole hr
-    JOIN deleted d ON d.ServerID=hr.ServerID AND d.UserID=hr.UserID
-    WHERE NOT EXISTS (
-        SELECT 1 FROM dbo.Joins m
-        WHERE m.ServerID=d.ServerID AND m.UserID=d.UserID
+    DELETE FROM dbo.HoldsRole
+    WHERE EXISTS (
+        SELECT 1
+        FROM deleted
+        WHERE deleted.ServerID = dbo.HoldsRole.ServerID
+          AND deleted.UserID = dbo.HoldsRole.UserID
+    )
+    AND NOT EXISTS (
+        SELECT 1
+        FROM dbo.Joins
+        WHERE dbo.Joins.ServerID = dbo.HoldsRole.ServerID
+          AND dbo.Joins.UserID = dbo.HoldsRole.UserID
     );
 END
 GO
