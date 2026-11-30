@@ -318,7 +318,7 @@ BEGIN
 END
 GO
 
-CREATE TRIGGER dbo.KeepOwnerInJoins ON dbo.Joins AFTER DELETE, UPDATE AS
+CREATE TRIGGER dbo.JoinsMembershipIntegrity ON dbo.Joins AFTER DELETE, UPDATE AS
 BEGIN
     SET NOCOUNT ON;
     IF EXISTS (
@@ -327,6 +327,14 @@ BEGIN
         WHERE NOT EXISTS (SELECT 1 FROM dbo.Joins m WITH (UPDLOCK,HOLDLOCK)
                           WHERE m.ServerID=d.ServerID AND m.UserID=d.UserID)
     ) THROW 51004, N'Chủ sở hữu phải là thành viên của server.', 1;
+
+    DELETE hr
+    FROM dbo.HoldsRole hr
+    JOIN deleted d ON d.ServerID=hr.ServerID AND d.UserID=hr.UserID
+    WHERE NOT EXISTS (
+        SELECT 1 FROM dbo.Joins m
+        WHERE m.ServerID=d.ServerID AND m.UserID=d.UserID
+    );
 END
 GO
 

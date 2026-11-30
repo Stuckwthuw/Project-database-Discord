@@ -26,7 +26,7 @@ Part 2: Nguyễn Đình Trường Giang + Trần Quang Huy
 ## Chạy trong SQL Server Management Studio
 
 1. Kết nối một SQL Server 2016 trở lên bằng tài khoản được tạo CSDL. Mở [project.sql](project.sql), chạy toàn bộ file trên một kết nối. Script yêu cầu tên DiscordPart1 còn trống và cấu hình nested triggers được bật.
-2. Chạy [insert_data.sql](insert_data.sql) đúng một lần. Script không dùng transaction tường minh; nếu lỗi giữa chừng, dữ liệu do các lệnh đã thành công vẫn còn. Muốn nạp lại từ đầu, xóa DiscordPart1 rồi chạy lại bước 1 và file này. Trigger tự tạo tư cách thành viên cho chủ sở hữu, kênh văn bản đầu tiên và các dòng subtype tương ứng; đồng thời kiểm tra người giữ role, tác giả tin, người tạo lời mời và người thả reaction có thuộc server liên quan hay không. `Message` giữ FK ghép trực tiếp tới `Channel`, còn trigger chỉ cho phép Text/Announcement channel nhận tin nhắn.
+2. Chạy [insert_data.sql](insert_data.sql) đúng một lần. Script không dùng transaction tường minh; nếu lỗi giữa chừng, dữ liệu do các lệnh đã thành công vẫn còn. Muốn nạp lại từ đầu, xóa DiscordPart1 rồi chạy lại bước 1 và file này. Trigger tự tạo tư cách thành viên cho chủ sở hữu, kênh văn bản đầu tiên và các dòng subtype tương ứng; đồng thời kiểm tra người giữ role, tác giả tin, người tạo lời mời và người thả reaction có thuộc server liên quan hay không. Khi thành viên rời server, trigger xóa các role họ đang giữ; tin nhắn, reaction và lời mời đã tạo vẫn được giữ. `Message` giữ FK ghép trực tiếp tới `Channel`, còn trigger chỉ cho phép Text/Announcement channel nhận tin nhắn.
 3. Chạy [queries.sql](queries.sql). Đối chiếu 12 tập kết quả bên dưới.
 
 ## Đối chiếu kết quả truy vấn

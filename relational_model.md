@@ -64,6 +64,7 @@ Tên bảng trong ảnh được dùng làm tên SQL: `User`, `Server`, `Role`, 
 
 - `Joins` là quan hệ M:N giữa User và Server, đồng thời lưu các thuộc tính của quan hệ. SQL không thêm bảng membership khác.
 - `HoldsRole` có FK ghép (`ServerID`, `RoleNo`) tới `Role` và FK `UserID` tới `User`, đúng theo các đường nối trong mô hình. Trigger kiểm tra cặp server-user có trong `Joins` trước khi thêm hoặc sửa phân công role.
+- Khi một dòng thành viên bị xóa khỏi `Joins`, trigger xóa các phân công role tương ứng khỏi `HoldsRole`. Tin nhắn, reaction và invitation đã tạo được giữ như dữ liệu lịch sử; tư cách thành viên được kiểm tra khi thêm hoặc sửa các dòng đó.
 - Ở `ConnectedAccounts`, ảnh chỉ gạch dưới `UserID`. SQL dùng PK `(UserID, Platform, ExternalUserName)` để một user có thể liên kết nhiều tài khoản trên cùng nền tảng. Mỗi bộ ba xuất hiện tối đa một lần.
 - SQL đặt FK `User.ProfileID` theo ảnh mô hình quan hệ. Cột này cho phép `NULL` và có chỉ mục duy nhất trên các giá trị khác `NULL`. Do đó, mỗi user có tối đa một hồ sơ và mỗi hồ sơ được tối đa một user tham chiếu. Sơ đồ Chen yêu cầu mỗi hồ sơ thuộc đúng một user, còn DDL cho phép tạo hồ sơ trước khi gắn với user. `Role` không có `ProfileID`.
 - `ParentCategorySVID` và `ParentCategoryCNNO` trong ảnh được triển khai bằng `ServerID` hiện có cùng `ParentNo`; như vậy vẫn tạo FK ghép tới Category trong cùng server mà không lặp ServerID. Category luôn có `ParentNo = NULL`; chỉ channel không phải category mới được gắn vào category.
