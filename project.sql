@@ -316,10 +316,6 @@ BEGIN
         WHERE i.SentAt<>d.SentAt
     ) THROW 51011, N'Không thể thay đổi thời điểm gửi sau khi tạo.', 1;
     IF EXISTS (
-        SELECT 1 FROM inserted i JOIN dbo.Channel c ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo
-        WHERE c.Kind NOT IN ('T','A')
-    ) THROW 51005, N'Chỉ kênh văn bản và kênh thông báo nhận tin nhắn.', 1;
-    IF EXISTS (
         SELECT 1
         FROM inserted reply
         JOIN dbo.[Message] parent
