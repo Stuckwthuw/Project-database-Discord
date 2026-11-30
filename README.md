@@ -4,17 +4,17 @@
 
 ## Nội dung bài nộp
 
-1. **Thiết kế khái niệm.** [Sơ đồ Chen của nhóm](Chen_ERD.drawio.png). File PNG chứa dữ liệu draw.io, có thể mở trong diagrams.net để chỉnh sửa.
-2. **Chuyển sang quan hệ.** [Ánh xạ thực thể, liên kết, PK, AK và FK](relational_model.md) và [sơ đồ quan hệ xem nhanh](Relational_Schema.svg). Tài liệu ánh xạ liệt kê từng FK ghép theo đúng thứ tự cột.
-3. **Cài đặt trong SQL Server.** [project.sql](project.sql) tạo cơ sở dữ liệu DiscordPart1, 18 bảng, các khóa và trigger.
-4. **Nạp dữ liệu.** [insert_data.sql](insert_data.sql) nạp dữ liệu vào đủ 18 bảng. Có 6 tài khoản, 2 server, 7 lượt tham gia, 11 kênh, 8 tin nhắn và 5 lượt thả cảm xúc.
+1. **Thiết kế khái niệm.** [Sơ đồ Chen](Chen_ERD.drawio.png).
+2. **Chuyển sang quan hệ.** [Relational model](Relational_Model.png), [ánh xạ thực thể, liên kết, PK, AK và FK](relational_model.md) và [bản xem dạng SVG](Relational_Schema.svg). Tài liệu ánh xạ liệt kê từng FK ghép theo đúng thứ tự cột.
+3. **Cài đặt trong SQL Server.** [project.sql](project.sql) tạo cơ sở dữ liệu DiscordPart1, 19 bảng, các khóa và trigger.
+4. **Nạp dữ liệu.** [insert_data.sql](insert_data.sql) nạp dữ liệu vào đủ 19 bảng. Có 6 tài khoản, 2 server, 7 lượt tham gia, 11 kênh, 8 tin nhắn và 5 lượt thả cảm xúc.
 5. **Khai thác dữ liệu.** [queries.sql](queries.sql) gồm 12 câu hỏi và truy vấn tương ứng.
 6. **Chuẩn hóa.** [normalization.md](normalization.md) trình bày các phụ thuộc hàm, minh họa phân rã qua 1NF, 2NF, 3NF và kết luận cho từng bảng.
 
 ## Chạy trong SQL Server Management Studio
 
 1. Kết nối một SQL Server 2016 trở lên bằng tài khoản được tạo CSDL. Mở [project.sql](project.sql), chạy toàn bộ file trên một kết nối. Script yêu cầu tên DiscordPart1 còn trống và cấu hình nested triggers được bật.
-2. Chạy [insert_data.sql](insert_data.sql) đúng một lần. Script không dùng transaction tường minh; nếu lỗi giữa chừng, dữ liệu do các lệnh đã thành công vẫn còn. Muốn nạp lại từ đầu, xóa DiscordPart1 rồi chạy lại bước 1 và file này. Trigger tự tạo tư cách thành viên cho chủ sở hữu, kênh văn bản đầu tiên và bản ghi chuyên biệt của mỗi kênh.
+2. Chạy [insert_data.sql](insert_data.sql) đúng một lần. Script không dùng transaction tường minh; nếu lỗi giữa chừng, dữ liệu do các lệnh đã thành công vẫn còn. Muốn nạp lại từ đầu, xóa DiscordPart1 rồi chạy lại bước 1 và file này. Trigger tự tạo tư cách thành viên cho chủ sở hữu, kênh văn bản đầu tiên và các dòng subtype tương ứng; `MessageChannel` gom Text/Announcement để FK của tin nhắn chỉ nhận hai loại này.
 3. Chạy [queries.sql](queries.sql). Đối chiếu 12 tập kết quả bên dưới.
 
 ## Đối chiếu kết quả truy vấn
@@ -36,14 +36,7 @@
 
 ## Quy ước thiết kế
 
-- Các ID gạch dưới trên ERD là định danh chính. Theo cách đọc đề bài, cặp (UserName, Email) là khóa ứng viên của AppUser. Hai khóa ứng viên khác là (ServerName, CreatedAt) và (ServerID, ChannelName, CreatedAt).
+- Các thuộc tính gạch dưới trong relational model tạo PK như được liệt kê trong [relational_model.md](relational_model.md). `User.ProfileID` là FK tùy chọn và unique tới `UserProfile.ProfileID`, thể hiện quan hệ 1:1. `ConnectedAccounts` dùng khóa ghép (`UserID`, `Platform`, `ExternalUserName`) để một User có thể lưu nhiều tài khoản ngoài.
 - Các số vai trò, emoji và kênh có phạm vi trong server. Số tin có phạm vi trong kênh, số tệp có phạm vi trong tin. Cùng một số có thể xuất hiện ở nhiều phạm vi.
-- Mỗi giá trị liên kết tài khoản ngoài là một cặp (Platform, ExternalUserName). Một người có thể lưu hai tài khoản khác tên trên cùng nền tảng.
+- Mỗi tài khoản ngoài của User là một dòng trong `ConnectedAccounts`; cùng user có thể lưu nhiều tài khoản, kể cả trên cùng một nền tảng.
 - Mỗi kênh thuộc đúng một trong bốn loại và giữ loại đã chọn khi tạo. Thành viên có thể dùng nhiều loại cảm xúc trên một tin, mỗi loại một lần. Danh mục ReactionType và emoji riêng của server là hai đối tượng riêng theo ERD.
-- MaxUses là giới hạn cấu hình của lời mời. Q12 lọc theo thời gian vì sơ đồ chưa ghi nhận từng lần sử dụng lời mời.
-
-## Phạm vi kiểm tra
-
-Ba file SQL còn lại là `project.sql`, `insert_data.sql` và `queries.sql`. Kết quả của 12 truy vấn được đối chiếu bằng cách chạy dữ liệu mẫu và truy vấn trên SQLite sau khi chuyển cú pháp tương ứng. Phiên làm việc chưa kết nối được với SQL Server để chạy toàn bộ script và kiểm tra hành vi trigger trên máy chủ.
-
-Cấu trúc bài tham khảo [QuangVinh2512/project_database](https://github.com/QuangVinh2512/project_database). Nội dung và dữ liệu minh họa được xây dựng theo ERD Discord đính kèm.
