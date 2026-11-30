@@ -47,13 +47,12 @@ BEGIN TRY
       (10,7,N'thong-bao','2026-11-10T08:02:00',2,'A',NULL),
       (20,2,N'ĐẤU ĐỘI','2026-11-10T09:01:00',1,'C',NULL);
     INSERT dbo.Channel (ServerID,ChannelNo,ChannelName,CreatedAt,DisplayPosition,Kind,ParentNo) VALUES
-      (10,3,N'THỰC HÀNH','2026-11-10T08:03:00',1,'C',2),
       (10,5,N'Phòng ôn tập','2026-11-10T08:04:00',2,'V',2),
       (20,3,N'hen-lich','2026-11-10T09:02:00',0,'T',2),
       (20,4,N'Phòng đội','2026-11-10T09:03:00',1,'V',2);
     INSERT dbo.Channel (ServerID,ChannelNo,ChannelName,CreatedAt,DisplayPosition,Kind,ParentNo) VALUES
-      (10,4,N'hoi-sql','2026-11-10T08:05:00',0,'T',3),
-      (10,6,N'bai-nop','2026-11-10T08:06:00',1,'T',3);
+      (10,4,N'hoi-sql','2026-11-10T08:05:00',0,'T',2),
+      (10,6,N'bai-nop','2026-11-10T08:06:00',1,'T',2);
     UPDATE dbo.TextChannel SET SlowModeSeconds=10 WHERE ServerID=10 AND ChannelNo=4;
     UPDATE dbo.VoiceChannel SET UserLimit=12, Bitrate=96000 WHERE ServerID=10 AND ChannelNo=5;
     UPDATE dbo.AnnouncementChannel SET AllowFollow=1 WHERE ServerID=10 AND ChannelNo=7;
