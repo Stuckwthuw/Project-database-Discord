@@ -34,14 +34,45 @@ Phân tích đúng 19 quan hệ trong ảnh [Relational_Model.png](Relational_Mo
 | `ReactsWith` | (`ServerID`, `ChannelNo`, `MessageNo`, `UserID`, `Code`) | `ReactedAt` | Lượt reaction được xác định bởi đúng message, user và code. |
 | `Invitation` | `InviteCode` | `ServerID`, `UserID`, `CreatedAt`, `ExpiresAt`, `MaxUses` | InviteCode xác định một lời mời và các thuộc tính của nó. |
 
-Với các phụ thuộc nghiệp vụ đã nêu, những thuộc tính không khóa ở mỗi quan hệ phụ thuộc đầy đủ vào khóa; không có phụ thuộc bắc cầu giữa các thuộc tính không khóa. Do đó, 19 quan hệ đạt 3NF. Các quan hệ chỉ chứa khóa không có phụ thuộc hàm không tầm thường. Các phụ thuộc còn lại có vế trái là khóa chính hoặc một giá trị `ProfileID` khác NULL, được unique trong `User`, nên theo các giả định này các quan hệ cũng đạt BCNF.
+## Chứng minh 2NF, 3NF và BCNF
+
+### Phụ thuộc hàm và khóa ứng viên
+
+Xét từng quan hệ `R` trong bảng trên. Gọi `K` là tập thuộc tính ở cột PK. Phép chứng minh dùng giả định nghiệp vụ sau cho mỗi quan hệ: tập phụ thuộc hàm trên toàn bộ quan hệ được sinh bởi các phụ thuộc `K → A`, với từng thuộc tính `A` ngoài `K` đã liệt kê. Chẳng hạn, trong `Joins`, cặp `(ServerID, UserID)` xác định từng giá trị `Nickname`, `JoinedAt` và `MemberStatus`. Một khóa ngoại như `Joins.UserID` bảo đảm user tồn tại ở bảng `User`. Trong `Joins`, cùng user vẫn có thể có nickname khác nhau ở các server.
+
+Riêng với `User`, chỉ mục `UX_User_ProfileID` cho phép suy ra `ProfileID → UserID` **trên tập dòng có hồ sơ**. Nhiều user có thể chưa có hồ sơ (`ProfileID IS NULL`), nên không thể dùng `ProfileID` làm khóa ứng viên của toàn bảng. Phép chứng minh bên dưới chỉ dùng các phụ thuộc hàm vô điều kiện của mô hình logic.
+
+Ký hiệu `X⁺` là bao đóng của tập thuộc tính `X`, tức tập các thuộc tính suy ra được từ `X`. Với các phụ thuộc trên, có hai trường hợp:
+
+- Nếu `X` chứa đầy đủ `K`, từ `K` suy ra được mọi thuộc tính ngoài khóa. Khi đó `X⁺` gồm toàn bộ thuộc tính của `R`, nên `X` là siêu khóa.
+- Nếu `X` thiếu bất kỳ thành phần nào của `K`, không áp dụng được phụ thuộc nào để bổ sung thuộc tính. Khi đó `X⁺ = X`, kể cả khi `X` đã chứa một số thuộc tính ngoài khóa.
+
+Vậy mọi siêu khóa đều chứa `K`, và bỏ bất kỳ thuộc tính nào khỏi `K` đều làm mất tính siêu khóa. **Khóa ứng viên duy nhất của mỗi quan hệ, theo tập phụ thuộc đang xét, chính là PK ghi ở dòng tương ứng.**
+
+### Chứng minh 2NF
+
+Một quan hệ đạt 2NF khi đạt 1NF và mỗi thuộc tính ngoài mọi khóa ứng viên phụ thuộc đầy đủ vào từng khóa ứng viên. Các quan hệ đã thỏa 1NF như phần đầu trình bày. Có thể kiểm tra điều kiện phụ thuộc đầy đủ cho cả 19 quan hệ theo ba nhóm:
+
+- **4 quan hệ có khóa đơn và có thuộc tính ngoài khóa** gồm `User`, `UserProfile`, `Server` và `Invitation`. Tập con thực sự duy nhất của mỗi khóa là tập rỗng. Theo các phụ thuộc đã nêu, tập rỗng không xác định thuộc tính mô tả nào.
+- **10 quan hệ có khóa ghép và có thuộc tính ngoài khóa** gồm `Joins`, `Role`, `CustomEmoji`, `Channel`, `TextChannel`, `AnnouncementChannel`, `VoiceChannel`, `Message`, `Attachment` và `ReactsWith`. Với mọi tập con thực sự `S` của khóa ghép, `S⁺ = S`, nên `S` không xác định được thuộc tính ngoài khóa. Ví dụ, trong `Attachment`, bộ `(ServerID, ChannelNo, MessageNo)` xác định tin nhắn, nhưng một tin có thể có nhiều tệp khác tên. Thêm `FileNo` mới đủ để xác định `FileName` của tệp đó.
+- **5 quan hệ chỉ gồm thuộc tính khóa** là `ConnectedAccounts`, `HoldsRole`, `CategoryChannel`, `MessageChannel` và `ReactionType`. Điều kiện 2NF được thỏa vì các quan hệ này không có thuộc tính ngoài khóa để phát sinh phụ thuộc bộ phận.
+
+### Chứng minh 3NF
+
+Với mỗi phụ thuộc hàm không tầm thường `X → A` (tức `A` nằm ngoài `X`), 3NF yêu cầu ít nhất một trong hai điều kiện: `X` là siêu khóa, hoặc `A` thuộc một khóa ứng viên. Nếu `X → A` đúng thì `X⁺` phải chứa thêm `A`. Theo kết quả bao đóng, điều này chỉ xảy ra khi `X` chứa đủ `K`. Do đó mọi phụ thuộc đang xét đều thỏa điều kiện thứ nhất của 3NF. Ví dụ, trong `Invitation`, `InviteCode → ServerID` thỏa điều kiện vì `InviteCode` là khóa. Nhiều lời mời của cùng server có thể có thời hạn khác nhau, nên không suy ra `ServerID → ExpiresAt`.
+
+### Chứng minh BCNF
+
+BCNF yêu cầu vế trái của **mọi** phụ thuộc hàm không tầm thường đều là siêu khóa. Giả sử có một phụ thuộc `X → A` vi phạm BCNF. Vì `X` không phải siêu khóa, `X` thiếu ít nhất một thành phần của `K`, nên `X⁺ = X`. Nhưng `X → A` không tầm thường lại đòi hỏi `X⁺` chứa thêm `A` ngoài `X`. Hai kết quả mâu thuẫn. Lập luận này bao phủ cả các phụ thuộc suy diễn từ tập ban đầu.
+
+**Kết luận.** Cả 19 quan hệ đạt 2NF, 3NF và BCNF theo tập phụ thuộc hàm toàn quan hệ đã nêu. Nếu quy tắc nghiệp vụ bổ sung một phụ thuộc hàm mới, cần tính lại khóa ứng viên và kiểm tra vế trái của phụ thuộc đó ở quan hệ liên quan.
 
 ## Điều chỉnh để bản SQL khớp ERD và giữ chuẩn hóa
 
-- Ảnh relational model mới được giữ nguyên. `ProfileID` là FK ở `User`, trỏ tới PK `UserProfile.ProfileID`; `UserProfile` không chứa `UserID`. SQL dùng đúng cấu trúc này. `ProfileID` trong User nullable để user có thể chưa có hồ sơ, và unique khi có giá trị để không dùng chung một hồ sơ.
-- `ConnectedAccounts` lưu nhiều tài khoản cho một User, nên PK phải gồm (`UserID`, `Platform`, `ExternalUserName`). Chỉ dùng UserID làm PK sẽ không lưu được nhiều tài khoản cho cùng user.
-- `ParentCategorySVID` và `ParentCategoryCNNO` trong ảnh được triển khai bằng `ServerID` hiện có cùng `ParentNo`; như vậy vẫn tạo FK ghép tới Category trong cùng server mà không lặp ServerID.
-- Khóa cha của Message được hiển thị đủ ba thành phần trong ảnh. Vì quy tắc yêu cầu reply cùng channel, SQL lưu `ParentMessageNo`; `ServerID` và `ChannelNo` hiện tại hoàn tất FK ghép tự tham chiếu. Lưu lại bản sao của hai cột khóa sẽ tạo phụ thuộc bộ phận và không cần thiết.
-- Bỏ các UNIQUE cho (`UserName`, `Email`), (`ServerName`, `CreatedAt`) và (`ServerID`, `ChannelName`, `CreatedAt`) vì ảnh không đánh dấu các tổ hợp đó là khóa.
+- **User và hồ sơ.** Trong [sơ đồ Chen](Chen_ERD.drawio.png), một user có thể có 0 hoặc 1 hồ sơ. Đường đôi từ `UserProfile` đến `Has profile` yêu cầu mỗi hồ sơ thuộc đúng 1 user. Theo [mô hình quan hệ](Relational_Model.png), SQL đặt FK `User.ProfileID` trỏ tới `UserProfile.ProfileID`. Giá trị `NULL` cho phép user chưa có hồ sơ. Chỉ mục duy nhất `UX_User_ProfileID` áp dụng khi `ProfileID IS NOT NULL`, nên hai user không thể dùng chung một hồ sơ. SQL vẫn cho phép một dòng `UserProfile` chưa được user nào tham chiếu. Vì vậy yêu cầu mỗi hồ sơ phải có chủ trong sơ đồ Chen chưa được DDL bảo đảm.
+- **Tài khoản ngoài.** Ảnh mô hình quan hệ chỉ gạch dưới `UserID` ở `ConnectedAccounts`. SQL hiệu chỉnh thành PK `(UserID, Platform, ExternalUserName)` vì mỗi dòng biểu diễn một liên kết giữa user và tài khoản trên một nền tảng. Ví dụ, một user có thể liên kết hai tài khoản GitHub tên `an-hoc` và `an-lam`. Hai dòng này hợp lệ vì khác `ExternalUserName`. Khóa ghép chặn việc thêm lại cùng một liên kết.
+- FK ghép `Channel(ServerID, ParentNo) → CategoryChannel(ServerID, ChannelNo)` biểu diễn hai cột `ParentCategorySVID` và `ParentCategoryCNNO` trong ảnh. Kênh gốc có `ParentNo = NULL`. Mọi kênh, kể cả danh mục, đều có thể nằm dưới một danh mục khác trong cùng server. Ví dụ, `THỰC HÀNH` thuộc `HỌC TẬP`. Ràng buộc `CHECK` chặn kênh tự làm cha và trigger `ChannelIntegrity` chặn chu trình qua nhiều danh mục.
+- **Tin trả lời.** Ảnh ghi khóa của tin cha là `(ParentServerID, ParentChannelNo, ParentMessageNo)`. Vì tin trả lời và tin cha phải cùng kênh, SQL dùng lại `ServerID` và `ChannelNo` của tin trả lời trong FK `Message(ServerID, ChannelNo, ParentMessageNo) → Message(ServerID, ChannelNo, MessageNo)`. Cách này tránh lưu lặp mã server và mã kênh. Trong dữ liệu mẫu, tin `(10, 4, 4)` có `ParentMessageNo = 2`, nên trỏ tới tin `(10, 4, 2)`. Tin gốc có `ParentMessageNo = NULL`.
+- **Tính duy nhất.** Các quy tắc nghiệp vụ hiện tại cho phép trùng các tổ hợp `User(UserName, Email)`, `Server(ServerName, CreatedAt)` và `Channel(ServerID, ChannelName, CreatedAt)`. Vì vậy, `project.sql` không khai báo `UNIQUE` cho ba tổ hợp này. Ví dụ, hai server khác `ServerID` vẫn có thể trùng tên và thời điểm tạo.
 
 `project.sql`, `insert_data.sql` và `queries.sql` dùng đúng 19 tên quan hệ ở trên. Trigger chỉ áp dụng các ràng buộc nghiệp vụ và subtype; trigger không tạo thêm bảng.

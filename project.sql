@@ -69,8 +69,7 @@ CREATE TABLE dbo.Channel (
     Kind char(1) NOT NULL CHECK (Kind IN ('C','T','V','A')),
     ParentNo int NULL,
     PRIMARY KEY (ServerID, ChannelNo),
-    CHECK (ParentNo IS NULL OR ParentNo <> ChannelNo),
-    CONSTRAINT CK_Channel_CategoryHasNoParent CHECK (Kind <> 'C' OR ParentNo IS NULL)
+    CHECK (ParentNo IS NULL OR ParentNo <> ChannelNo)
 );
 CREATE TABLE dbo.CategoryChannel (
     ServerID int NOT NULL, ChannelNo int NOT NULL,
