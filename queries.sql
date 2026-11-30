@@ -67,14 +67,14 @@ WHERE parent.ServerID=10 AND parent.ChannelNo=2
 ORDER BY child.ChannelNo;
 
 -- Q11. Truy vấn con tương quan: đếm reaction riêng cho từng tin nhắn.
-SELECT message.ServerID,message.ChannelNo,message.MessageNo,
+SELECT currentMessage.ServerID,currentMessage.ChannelNo,currentMessage.MessageNo,
        (SELECT COUNT(*)
         FROM dbo.ReactsWith AS reaction
-        WHERE reaction.ServerID=message.ServerID
-          AND reaction.ChannelNo=message.ChannelNo
-          AND reaction.MessageNo=message.MessageNo) AS Reactions
-FROM dbo.[Message] AS message
-ORDER BY message.ServerID,message.ChannelNo,message.MessageNo;
+        WHERE reaction.ServerID=currentMessage.ServerID
+          AND reaction.ChannelNo=currentMessage.ChannelNo
+          AND reaction.MessageNo=currentMessage.MessageNo) AS Reactions
+FROM dbo.[Message] AS currentMessage
+ORDER BY currentMessage.ServerID,currentMessage.ChannelNo,currentMessage.MessageNo;
 
 -- Q12. Lời mời trong thời hạn tại trưa 26/11/2026. ERD chỉ lưu giới hạn MaxUses.
 SELECT i.InviteCode,s.ServerName,sm.Nickname AS Creator,i.ExpiresAt,i.MaxUses
