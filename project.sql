@@ -4,7 +4,7 @@ EXEC(N'CREATE DATABASE DiscordPart1');
 GO
 USE DiscordPart1;
 GO
--- Khởi tạo chạy tuần tự, không dùng transaction. Nếu lỗi giữa chừng, xóa DiscordPart1 rồi chạy lại.
+-- Khởi tạo chạy tuần tự.  Nếu lỗi giữa chừng, xóa DiscordPart1 rồi chạy lại.
 
 CREATE TABLE dbo.[User] (
     UserID int PRIMARY KEY,
