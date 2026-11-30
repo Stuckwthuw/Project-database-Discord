@@ -26,7 +26,7 @@ Part 2: Nguyễn Đình Trường Giang + Trần Quang Huy
 ## Chạy trong SQL Server Management Studio
 
 1. Kết nối một SQL Server 2016 trở lên bằng tài khoản được tạo CSDL. Mở [project.sql](project.sql), chạy toàn bộ file trên một kết nối. Script yêu cầu tên DiscordPart1 còn trống và cấu hình nested triggers được bật.
-2. Chạy [insert_data.sql](insert_data.sql) đúng một lần. Script không dùng transaction tường minh; nếu lỗi giữa chừng, dữ liệu do các lệnh đã thành công vẫn còn. Muốn nạp lại từ đầu, xóa DiscordPart1 rồi chạy lại bước 1 và file này. Trigger tự tạo tư cách thành viên cho chủ sở hữu, kênh văn bản đầu tiên và các dòng subtype tương ứng; `MessageChannel` gom Text/Announcement để FK của tin nhắn chỉ nhận hai loại này.
+2. Chạy [insert_data.sql](insert_data.sql) đúng một lần. Script không dùng transaction tường minh; nếu lỗi giữa chừng, dữ liệu do các lệnh đã thành công vẫn còn. Muốn nạp lại từ đầu, xóa DiscordPart1 rồi chạy lại bước 1 và file này. Trigger tự tạo tư cách thành viên cho chủ sở hữu, kênh văn bản đầu tiên và các dòng subtype tương ứng; đồng thời kiểm tra người giữ role, tác giả tin, người tạo lời mời và người thả reaction có thuộc server liên quan hay không. `Message` giữ FK ghép trực tiếp tới `Channel`, còn trigger chỉ cho phép Text/Announcement channel nhận tin nhắn.
 3. Chạy [queries.sql](queries.sql). Đối chiếu 12 tập kết quả bên dưới.
 
 ## Đối chiếu kết quả truy vấn
@@ -51,4 +51,6 @@ Part 2: Nguyễn Đình Trường Giang + Trần Quang Huy
 - Các khóa chính theo phần gạch dưới trong ảnh mô hình quan hệ, với một hiệu chỉnh ở `ConnectedAccounts`. Ảnh chỉ gạch dưới `UserID`. SQL dùng PK `(UserID, Platform, ExternalUserName)` để một user có thể lưu nhiều tài khoản ngoài, kể cả trên cùng nền tảng.
 - Mỗi user có thể có 0 hoặc 1 hồ sơ. Sơ đồ Chen yêu cầu mỗi hồ sơ thuộc đúng một user. Trong SQL, FK `User.ProfileID` và chỉ mục duy nhất ngăn hai user dùng chung hồ sơ, nhưng vẫn cho phép hồ sơ chưa gắn với user.
 - Các số vai trò, emoji và kênh có phạm vi trong server. Số tin có phạm vi trong kênh, số tệp có phạm vi trong tin. Cùng một số có thể xuất hiện ở nhiều phạm vi.
+- Chỉ category channel được làm cha. Category channel luôn ở gốc và không có cha; mọi channel con nằm trong cùng server với category cha.
+- Tin nhắn chỉ trả lời tin đã gửi trước đó. `ParentMessageNo` và `SentAt` không đổi sau khi tin được tạo; nội dung và trạng thái chỉnh sửa vẫn có thể cập nhật.
 - Mỗi kênh thuộc đúng một trong bốn loại và giữ loại đã chọn khi tạo. Thành viên có thể dùng nhiều loại cảm xúc trên một tin, mỗi loại một lần. Danh mục ReactionType và emoji riêng của server là hai đối tượng riêng theo ERD.

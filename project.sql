@@ -1,6 +1,6 @@
 ﻿-- Part 1 | Discord Community Database | SQL Server 2016+
 -- Chạy toàn bộ file trên một kết nối SSMS. Dùng CSDL mới tên DiscordPart1.
-EXEC(N'CREATE DATABASE DiscordPart1');
+CREATE DATABASE DiscordPart1;
 GO
 USE DiscordPart1;
 GO
@@ -53,13 +53,12 @@ CREATE TABLE dbo.[Role] (
     PRIMARY KEY (ServerID, RoleNo)
 );
 CREATE TABLE dbo.HoldsRole (
-    ServerID int NOT NULL, UserID int NOT NULL, RoleNo int NOT NULL,
+    ServerID int NOT NULL, UserID int NOT NULL REFERENCES dbo.[User](UserID), RoleNo int NOT NULL,
     PRIMARY KEY (ServerID, UserID, RoleNo),
-    FOREIGN KEY (ServerID, UserID) REFERENCES dbo.Joins(ServerID, UserID),
     FOREIGN KEY (ServerID, RoleNo) REFERENCES dbo.[Role](ServerID, RoleNo)
 );
 -- Số thứ tự của kênh là cục bộ trong server. C, T, V, A lần lượt là
--- danh mục, văn bản, thoại, thông báo.
+-- danh mục, văn bản, thoại, thông báo. Category không có category cha.
 CREATE TABLE dbo.Channel (
     ServerID int NOT NULL REFERENCES dbo.[Server](ServerID),
     ChannelNo int NOT NULL,
@@ -69,6 +68,7 @@ CREATE TABLE dbo.Channel (
     Kind char(1) NOT NULL CHECK (Kind IN ('C','T','V','A')),
     ParentNo int NULL,
     PRIMARY KEY (ServerID, ChannelNo),
+    CONSTRAINT CK_Channel_CategoryHasNoParent CHECK (Kind <> 'C' OR ParentNo IS NULL),
     CHECK (ParentNo IS NULL OR ParentNo <> ChannelNo)
 );
 CREATE TABLE dbo.CategoryChannel (
@@ -114,8 +114,8 @@ CREATE TABLE dbo.[Message] (
     SentAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
     IsEdited bit NOT NULL DEFAULT 0, ParentMessageNo int NULL,
     PRIMARY KEY (ServerID, ChannelNo, MessageNo),
-    FOREIGN KEY (ServerID, ChannelNo) REFERENCES dbo.MessageChannel(ServerID, ChannelNo),
-    FOREIGN KEY (ServerID, SenderID) REFERENCES dbo.Joins(ServerID, UserID),
+    FOREIGN KEY (ServerID, ChannelNo) REFERENCES dbo.Channel(ServerID, ChannelNo),
+    FOREIGN KEY (SenderID) REFERENCES dbo.[User](UserID),
     FOREIGN KEY (ServerID, ChannelNo, ParentMessageNo)
         REFERENCES dbo.[Message](ServerID, ChannelNo, MessageNo),
     CHECK (ParentMessageNo IS NULL OR ParentMessageNo <> MessageNo)
@@ -130,20 +130,20 @@ CREATE TABLE dbo.ReactionType (
     Code nvarchar(80) COLLATE Latin1_General_100_BIN2 NOT NULL PRIMARY KEY
 );
 CREATE TABLE dbo.ReactsWith (
-    ServerID int NOT NULL, ChannelNo int NOT NULL, MessageNo int NOT NULL, UserID int NOT NULL,
+    ServerID int NOT NULL, ChannelNo int NOT NULL, MessageNo int NOT NULL,
+    UserID int NOT NULL REFERENCES dbo.[User](UserID),
     Code nvarchar(80) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES dbo.ReactionType(Code),
     ReactedAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
     PRIMARY KEY (ServerID, ChannelNo, MessageNo, UserID, Code),
-    FOREIGN KEY (ServerID, ChannelNo, MessageNo) REFERENCES dbo.[Message](ServerID, ChannelNo, MessageNo),
-    FOREIGN KEY (ServerID, UserID) REFERENCES dbo.Joins(ServerID, UserID)
+    FOREIGN KEY (ServerID, ChannelNo, MessageNo) REFERENCES dbo.[Message](ServerID, ChannelNo, MessageNo)
 );
 CREATE TABLE dbo.Invitation (
     InviteCode varchar(64) PRIMARY KEY,
-    ServerID int NOT NULL, UserID int NOT NULL,
+    ServerID int NOT NULL REFERENCES dbo.[Server](ServerID),
+    UserID int NOT NULL REFERENCES dbo.[User](UserID),
     CreatedAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
     ExpiresAt datetime2(7) NOT NULL, MaxUses int NOT NULL CHECK (MaxUses > 0),
-    CHECK (ExpiresAt > CreatedAt),
-    FOREIGN KEY (ServerID, UserID) REFERENCES dbo.Joins(ServerID, UserID)
+    CHECK (ExpiresAt > CreatedAt)
 );
 CREATE TABLE dbo.CustomEmoji (
     ServerID int NOT NULL REFERENCES dbo.[Server](ServerID), EmojiNo int NOT NULL,
@@ -152,132 +152,173 @@ CREATE TABLE dbo.CustomEmoji (
     PRIMARY KEY (ServerID, EmojiNo)
 );
 
--- EXEC tạo trigger trong batch riêng vì CREATE TRIGGER phải đứng đầu batch.
-EXEC(N'CREATE TRIGGER dbo.ChannelIntegrity ON dbo.Channel AFTER INSERT, UPDATE, DELETE AS
+-- Mỗi trigger nằm trong batch riêng vì CREATE TRIGGER phải đứng đầu batch.
+
+GO
+CREATE TRIGGER dbo.ChannelIntegrity ON dbo.Channel AFTER INSERT, UPDATE, DELETE AS
 BEGIN
     SET NOCOUNT ON;
     IF NOT EXISTS (SELECT 1 FROM inserted) AND NOT EXISTS (SELECT 1 FROM deleted) RETURN;
     IF EXISTS (SELECT 1 FROM inserted i JOIN deleted d
                ON i.ServerID=d.ServerID AND i.ChannelNo=d.ChannelNo WHERE i.Kind<>d.Kind)
-        THROW 51007, N''Loại của một kênh đã tạo là cố định.'', 1;
+        THROW 51007, N'Loại của một kênh đã tạo là cố định.', 1;
     INSERT dbo.CategoryChannel (ServerID, ChannelNo)
-        SELECT i.ServerID, i.ChannelNo FROM inserted i WHERE i.Kind = ''C''
+        SELECT i.ServerID, i.ChannelNo FROM inserted i WHERE i.Kind = 'C'
         AND NOT EXISTS (SELECT 1 FROM dbo.CategoryChannel s WHERE s.ServerID=i.ServerID AND s.ChannelNo=i.ChannelNo);
     INSERT dbo.MessageChannel (ServerID, ChannelNo)
-        SELECT i.ServerID, i.ChannelNo FROM inserted i WHERE i.Kind IN (''T'',''A'')
+        SELECT i.ServerID, i.ChannelNo FROM inserted i WHERE i.Kind IN ('T','A')
         AND NOT EXISTS (SELECT 1 FROM dbo.MessageChannel s WHERE s.ServerID=i.ServerID AND s.ChannelNo=i.ChannelNo);
     INSERT dbo.TextChannel (ServerID, ChannelNo)
-        SELECT i.ServerID, i.ChannelNo FROM inserted i WHERE i.Kind = ''T''
+        SELECT i.ServerID, i.ChannelNo FROM inserted i WHERE i.Kind = 'T'
         AND NOT EXISTS (SELECT 1 FROM dbo.TextChannel s WHERE s.ServerID=i.ServerID AND s.ChannelNo=i.ChannelNo);
     INSERT dbo.VoiceChannel (ServerID, ChannelNo)
-        SELECT i.ServerID, i.ChannelNo FROM inserted i WHERE i.Kind = ''V''
+        SELECT i.ServerID, i.ChannelNo FROM inserted i WHERE i.Kind = 'V'
         AND NOT EXISTS (SELECT 1 FROM dbo.VoiceChannel s WHERE s.ServerID=i.ServerID AND s.ChannelNo=i.ChannelNo);
     INSERT dbo.AnnouncementChannel (ServerID, ChannelNo)
-        SELECT i.ServerID, i.ChannelNo FROM inserted i WHERE i.Kind = ''A''
+        SELECT i.ServerID, i.ChannelNo FROM inserted i WHERE i.Kind = 'A'
         AND NOT EXISTS (SELECT 1 FROM dbo.AnnouncementChannel s WHERE s.ServerID=i.ServerID AND s.ChannelNo=i.ChannelNo);
 
     IF EXISTS (
         SELECT 1 FROM deleted d WHERE NOT EXISTS (
             SELECT 1 FROM dbo.Channel c WITH (UPDLOCK,HOLDLOCK) WHERE c.ServerID=d.ServerID
         )
-    ) THROW 51001, N''Cộng đồng phải có ít nhất một kênh.'', 1;
+    ) THROW 51001, N'Cộng đồng phải có ít nhất một kênh.', 1;
 
-    IF EXISTS (SELECT 1 FROM inserted WHERE ParentNo IS NOT NULL)
-    BEGIN
-        DECLARE @cycle bit = 0;
-        ;WITH Walk AS (
-            SELECT ServerID, ParentNo, CAST(CONCAT(''/'',ChannelNo,''/'') AS varchar(max)) AS Seen, 0 AS Cyclic
-            FROM inserted WHERE ParentNo IS NOT NULL
-            UNION ALL
-            SELECT w.ServerID, c.ParentNo, CAST(CONCAT(w.Seen,c.ChannelNo,''/'') AS varchar(max)),
-                   CASE WHEN CHARINDEX(CONCAT(''/'',c.ChannelNo,''/''),w.Seen)>0 THEN 1 ELSE 0 END
-            FROM Walk w JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
-                ON c.ServerID=w.ServerID AND c.ChannelNo=w.ParentNo
-            WHERE w.Cyclic=0
-        )
-        SELECT TOP (1) @cycle=1 FROM Walk WHERE Cyclic=1 OPTION (MAXRECURSION 0);
-        IF @cycle=1 THROW 51002, N''Cây danh mục có chu trình.'', 1;
-    END;
-END');
+END
+GO
+
 
 -- Bảo vệ quan hệ ISA toàn phần, loại trừ nhau khi sửa trực tiếp bảng con.
-EXEC(N'CREATE TRIGGER dbo.ProtectCategoryChannel ON dbo.CategoryChannel AFTER INSERT, UPDATE, DELETE AS
+
+CREATE TRIGGER dbo.ProtectCategoryChannel ON dbo.CategoryChannel AFTER INSERT, UPDATE, DELETE AS
 BEGIN
     SET NOCOUNT ON;
     IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
-               ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind<>''C'')
-        THROW 51008, N''Sai loại kênh cha.'', 1;
+               ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind<>'C')
+        THROW 51008, N'Sai loại kênh cha.', 1;
     IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
                ON c.ServerID=d.ServerID AND c.ChannelNo=d.ChannelNo
                WHERE NOT EXISTS (SELECT 1 FROM dbo.CategoryChannel s
                    WHERE s.ServerID=d.ServerID AND s.ChannelNo=d.ChannelNo))
-        THROW 51003, N''Kênh cha phải có một dòng chuyên biệt.'', 1;
-END');
-EXEC(N'CREATE TRIGGER dbo.ProtectMessageChannel ON dbo.MessageChannel AFTER INSERT, UPDATE, DELETE AS
+        THROW 51003, N'Kênh cha phải có một dòng chuyên biệt.', 1;
+END
+GO
+
+CREATE TRIGGER dbo.ProtectMessageChannel ON dbo.MessageChannel AFTER INSERT, UPDATE, DELETE AS
 BEGIN
     SET NOCOUNT ON;
     IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
-               ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind NOT IN (''T'',''A''))
-        THROW 51008, N''MessageChannel chỉ gồm text và announcement channel.'', 1;
+               ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind NOT IN ('T','A'))
+        THROW 51008, N'MessageChannel chỉ gồm text và announcement channel.', 1;
     IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
                ON c.ServerID=d.ServerID AND c.ChannelNo=d.ChannelNo
                WHERE NOT EXISTS (SELECT 1 FROM dbo.MessageChannel s
                    WHERE s.ServerID=d.ServerID AND s.ChannelNo=d.ChannelNo))
-        THROW 51003, N''Kênh có tin nhắn phải còn trong MessageChannel.'', 1;
-END');
+        THROW 51003, N'Kênh có tin nhắn phải còn trong MessageChannel.', 1;
+END
+GO
 
-EXEC(N'CREATE TRIGGER dbo.ProtectTextChannel ON dbo.TextChannel AFTER INSERT, UPDATE, DELETE AS
+
+CREATE TRIGGER dbo.ProtectTextChannel ON dbo.TextChannel AFTER INSERT, UPDATE, DELETE AS
 BEGIN
     SET NOCOUNT ON;
     IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
-               ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind<>''T'')
-        THROW 51008, N''Sai loại kênh cha.'', 1;
+               ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind<>'T')
+        THROW 51008, N'Sai loại kênh cha.', 1;
     IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
                ON c.ServerID=d.ServerID AND c.ChannelNo=d.ChannelNo
                WHERE NOT EXISTS (SELECT 1 FROM dbo.TextChannel s
                    WHERE s.ServerID=d.ServerID AND s.ChannelNo=d.ChannelNo))
-        THROW 51003, N''Kênh cha phải có một dòng chuyên biệt.'', 1;
-END');
-EXEC(N'CREATE TRIGGER dbo.ProtectVoiceChannel ON dbo.VoiceChannel AFTER INSERT, UPDATE, DELETE AS
+        THROW 51003, N'Kênh cha phải có một dòng chuyên biệt.', 1;
+END
+GO
+
+CREATE TRIGGER dbo.ProtectVoiceChannel ON dbo.VoiceChannel AFTER INSERT, UPDATE, DELETE AS
 BEGIN
     SET NOCOUNT ON;
     IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
-               ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind<>''V'')
-        THROW 51008, N''Sai loại kênh cha.'', 1;
+               ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind<>'V')
+        THROW 51008, N'Sai loại kênh cha.', 1;
     IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
                ON c.ServerID=d.ServerID AND c.ChannelNo=d.ChannelNo
                WHERE NOT EXISTS (SELECT 1 FROM dbo.VoiceChannel s
                    WHERE s.ServerID=d.ServerID AND s.ChannelNo=d.ChannelNo))
-        THROW 51003, N''Kênh cha phải có một dòng chuyên biệt.'', 1;
-END');
-EXEC(N'CREATE TRIGGER dbo.ProtectAnnouncementChannel ON dbo.AnnouncementChannel AFTER INSERT, UPDATE, DELETE AS
+        THROW 51003, N'Kênh cha phải có một dòng chuyên biệt.', 1;
+END
+GO
+
+CREATE TRIGGER dbo.ProtectAnnouncementChannel ON dbo.AnnouncementChannel AFTER INSERT, UPDATE, DELETE AS
 BEGIN
     SET NOCOUNT ON;
     IF EXISTS (SELECT 1 FROM inserted i JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
-               ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind<>''A'')
-        THROW 51008, N''Sai loại kênh cha.'', 1;
+               ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo WHERE c.Kind<>'A')
+        THROW 51008, N'Sai loại kênh cha.', 1;
     IF EXISTS (SELECT 1 FROM deleted d JOIN dbo.Channel c WITH (UPDLOCK,HOLDLOCK)
                ON c.ServerID=d.ServerID AND c.ChannelNo=d.ChannelNo
                WHERE NOT EXISTS (SELECT 1 FROM dbo.AnnouncementChannel s
                    WHERE s.ServerID=d.ServerID AND s.ChannelNo=d.ChannelNo))
-        THROW 51003, N''Kênh cha phải có một dòng chuyên biệt.'', 1;
-END');
+        THROW 51003, N'Kênh cha phải có một dòng chuyên biệt.', 1;
+END
+GO
 
-EXEC(N'CREATE TRIGGER dbo.ServerDefaults ON dbo.[Server] AFTER INSERT, UPDATE AS
+-- Các FK khớp ERD; trigger này kiểm tra điều kiện thành viên của Hold role.
+CREATE TRIGGER dbo.HoldsRoleMembership ON dbo.HoldsRole AFTER INSERT, UPDATE AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (
+        SELECT 1 FROM inserted i
+        WHERE NOT EXISTS (
+            SELECT 1 FROM dbo.Joins j WITH (UPDLOCK,HOLDLOCK)
+            WHERE j.ServerID=i.ServerID AND j.UserID=i.UserID
+        )
+    ) THROW 51012, N'Người giữ role phải là thành viên của server đó.', 1;
+END
+GO
+
+CREATE TRIGGER dbo.ReactsWithMembership ON dbo.ReactsWith AFTER INSERT, UPDATE AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (
+        SELECT 1 FROM inserted i
+        WHERE NOT EXISTS (
+            SELECT 1 FROM dbo.Joins j WITH (UPDLOCK,HOLDLOCK)
+            WHERE j.ServerID=i.ServerID AND j.UserID=i.UserID
+        )
+    ) THROW 51013, N'Người thả reaction phải là thành viên của server đó.', 1;
+END
+GO
+
+CREATE TRIGGER dbo.InvitationMembership ON dbo.Invitation AFTER INSERT, UPDATE AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (
+        SELECT 1 FROM inserted i
+        WHERE NOT EXISTS (
+            SELECT 1 FROM dbo.Joins j WITH (UPDLOCK,HOLDLOCK)
+            WHERE j.ServerID=i.ServerID AND j.UserID=i.UserID
+        )
+    ) THROW 51014, N'Người tạo invitation phải là thành viên của server đó.', 1;
+END
+GO
+
+
+CREATE TRIGGER dbo.ServerDefaults ON dbo.[Server] AFTER INSERT, UPDATE AS
 BEGIN
     SET NOCOUNT ON;
     INSERT dbo.Joins (ServerID,UserID,Nickname,JoinedAt,MemberStatus)
         SELECT i.ServerID,i.OwnerID,u.UserName,
-               CASE WHEN d.ServerID IS NULL THEN i.CreatedAt ELSE SYSDATETIME() END,N''Active''
+               CASE WHEN d.ServerID IS NULL THEN i.CreatedAt ELSE SYSDATETIME() END,N'Active'
         FROM inserted i JOIN dbo.[User] u ON i.OwnerID=u.UserID
         LEFT JOIN deleted d ON d.ServerID=i.ServerID
         WHERE NOT EXISTS (SELECT 1 FROM dbo.Joins m WITH (UPDLOCK,HOLDLOCK)
                           WHERE m.ServerID=i.ServerID AND m.UserID=i.OwnerID);
     INSERT dbo.Channel (ServerID,ChannelNo,ChannelName,CreatedAt,DisplayPosition,Kind)
-        SELECT i.ServerID,1,N''chung'',i.CreatedAt,0,''T'' FROM inserted i
+        SELECT i.ServerID,1,N'chung',i.CreatedAt,0,'T' FROM inserted i
         WHERE NOT EXISTS (SELECT 1 FROM deleted d WHERE d.ServerID=i.ServerID);
-END');
-EXEC(N'CREATE TRIGGER dbo.KeepOwnerInJoins ON dbo.Joins AFTER DELETE, UPDATE AS
+END
+GO
+
+CREATE TRIGGER dbo.KeepOwnerInJoins ON dbo.Joins AFTER DELETE, UPDATE AS
 BEGIN
     SET NOCOUNT ON;
     IF EXISTS (
@@ -285,29 +326,55 @@ BEGIN
             ON c.ServerID=d.ServerID AND c.OwnerID=d.UserID
         WHERE NOT EXISTS (SELECT 1 FROM dbo.Joins m WITH (UPDLOCK,HOLDLOCK)
                           WHERE m.ServerID=d.ServerID AND m.UserID=d.UserID)
-    ) THROW 51004, N''Chủ sở hữu phải là thành viên của server.'', 1;
-END');
+    ) THROW 51004, N'Chủ sở hữu phải là thành viên của server.', 1;
+END
+GO
 
-EXEC(N'CREATE TRIGGER dbo.MessageIntegrity ON dbo.[Message] AFTER INSERT, UPDATE AS
+
+-- Reply trỏ về tin cũ; khóa, thời điểm gửi và quan hệ reply cố định sau khi tạo.
+CREATE TRIGGER dbo.MessageIntegrity ON dbo.[Message] AFTER INSERT, UPDATE AS
 BEGIN
     SET NOCOUNT ON;
     IF EXISTS (
-        SELECT 1 FROM inserted i JOIN dbo.Channel c ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo
-        WHERE c.Kind NOT IN (''T'',''A'')
-    ) THROW 51005, N''Chỉ kênh văn bản và kênh thông báo nhận tin nhắn.'', 1;
-    IF NOT EXISTS (SELECT 1 FROM inserted WHERE ParentMessageNo IS NOT NULL) RETURN;
-    DECLARE @cycle bit = 0;
-    ;WITH Walk AS (
-        SELECT ServerID, ChannelNo, ParentMessageNo,
-               CAST(CONCAT(''/'',MessageNo,''/'') AS varchar(max)) AS Seen, 0 AS Cyclic
-        FROM inserted WHERE ParentMessageNo IS NOT NULL
-        UNION ALL
-        SELECT w.ServerID, w.ChannelNo, m.ParentMessageNo, CAST(CONCAT(w.Seen,m.MessageNo,''/'') AS varchar(max)),
-               CASE WHEN CHARINDEX(CONCAT(''/'',m.MessageNo,''/''),w.Seen)>0 THEN 1 ELSE 0 END
-        FROM Walk w JOIN dbo.[Message] m WITH (UPDLOCK,HOLDLOCK)
-          ON m.ServerID=w.ServerID AND m.ChannelNo=w.ChannelNo AND m.MessageNo=w.ParentMessageNo
-        WHERE w.Cyclic=0
-    )
-    SELECT TOP (1) @cycle=1 FROM Walk WHERE Cyclic=1 OPTION (MAXRECURSION 0);
-    IF @cycle=1 THROW 51006, N''Chuỗi trả lời có chu trình.'', 1;
-END');
+        SELECT 1 FROM inserted i
+        JOIN dbo.Channel c ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo
+        WHERE c.Kind NOT IN ('T','A')
+    ) THROW 51015, N'Chỉ text và announcement channel mới nhận tin nhắn.', 1;
+    IF EXISTS (
+        SELECT 1 FROM inserted i
+        WHERE NOT EXISTS (
+            SELECT 1 FROM dbo.Joins j WITH (UPDLOCK,HOLDLOCK)
+            WHERE j.ServerID=i.ServerID AND j.UserID=i.SenderID
+        )
+    ) THROW 51016, N'Tác giả tin nhắn phải là thành viên của server đó.', 1;
+    IF EXISTS (
+        SELECT 1 FROM deleted d
+        WHERE NOT EXISTS (
+            SELECT 1 FROM inserted i
+            WHERE i.ServerID=d.ServerID AND i.ChannelNo=d.ChannelNo AND i.MessageNo=d.MessageNo
+        )
+    ) THROW 51009, N'Không thể thay đổi khóa của tin nhắn.', 1;
+    IF EXISTS (
+        SELECT 1 FROM inserted i JOIN deleted d
+          ON i.ServerID=d.ServerID AND i.ChannelNo=d.ChannelNo AND i.MessageNo=d.MessageNo
+        WHERE (i.ParentMessageNo IS NULL AND d.ParentMessageNo IS NOT NULL)
+           OR (i.ParentMessageNo IS NOT NULL AND d.ParentMessageNo IS NULL)
+           OR i.ParentMessageNo<>d.ParentMessageNo
+    ) THROW 51010, N'Không thể thay đổi tin nhắn được trả lời sau khi tạo.', 1;
+    IF EXISTS (
+        SELECT 1 FROM inserted i JOIN deleted d
+          ON i.ServerID=d.ServerID AND i.ChannelNo=d.ChannelNo AND i.MessageNo=d.MessageNo
+        WHERE i.SentAt<>d.SentAt
+    ) THROW 51011, N'Không thể thay đổi thời điểm gửi sau khi tạo.', 1;
+    IF EXISTS (
+        SELECT 1
+        FROM inserted reply
+        JOIN dbo.[Message] parent
+          ON parent.ServerID=reply.ServerID
+         AND parent.ChannelNo=reply.ChannelNo
+         AND parent.MessageNo=reply.ParentMessageNo
+        WHERE reply.ParentMessageNo IS NOT NULL
+          AND parent.SentAt>=reply.SentAt
+    ) THROW 51006, N'Tin nhắn chỉ có thể trả lời tin được gửi trước đó.', 1;
+END
+GO
