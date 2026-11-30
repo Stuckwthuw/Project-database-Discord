@@ -58,7 +58,7 @@ WHERE NOT EXISTS (SELECT 1 FROM dbo.[Message] m WHERE m.ServerID=sm.ServerID AND
 ORDER BY sm.ServerID,sm.UserID;
 
 -- Phần IV · Truy vấn nghiệp vụ nâng cao
--- Q10. Liệt kê mọi hậu duệ của danh mục HỌC TẬP, kể cả kênh nằm sâu hai cấp.
+-- Q10. Liệt kê các kênh nằm trong danh mục HỌC TẬP.
 ;WITH Tree AS (
     SELECT ServerID,ChannelNo,ChannelName,ParentNo,1 AS Depth
     FROM dbo.Channel WHERE ServerID=10 AND ParentNo=2
