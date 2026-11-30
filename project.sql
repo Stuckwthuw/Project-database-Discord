@@ -53,9 +53,8 @@ CREATE TABLE dbo.[Role] (
     PRIMARY KEY (ServerID, RoleNo)
 );
 CREATE TABLE dbo.HoldsRole (
-    ServerID int NOT NULL, UserID int NOT NULL, RoleNo int NOT NULL,
+    ServerID int NOT NULL, UserID int NOT NULL REFERENCES dbo.[User](UserID), RoleNo int NOT NULL,
     PRIMARY KEY (ServerID, UserID, RoleNo),
-    FOREIGN KEY (ServerID, UserID) REFERENCES dbo.Joins(ServerID, UserID),
     FOREIGN KEY (ServerID, RoleNo) REFERENCES dbo.[Role](ServerID, RoleNo)
 );
 -- Số thứ tự của kênh là cục bộ trong server. C, T, V, A lần lượt là
@@ -115,8 +114,8 @@ CREATE TABLE dbo.[Message] (
     SentAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
     IsEdited bit NOT NULL DEFAULT 0, ParentMessageNo int NULL,
     PRIMARY KEY (ServerID, ChannelNo, MessageNo),
-    FOREIGN KEY (ServerID, ChannelNo) REFERENCES dbo.MessageChannel(ServerID, ChannelNo),
-    FOREIGN KEY (ServerID, SenderID) REFERENCES dbo.Joins(ServerID, UserID),
+    FOREIGN KEY (ServerID, ChannelNo) REFERENCES dbo.Channel(ServerID, ChannelNo),
+    FOREIGN KEY (SenderID) REFERENCES dbo.[User](UserID),
     FOREIGN KEY (ServerID, ChannelNo, ParentMessageNo)
         REFERENCES dbo.[Message](ServerID, ChannelNo, MessageNo),
     CHECK (ParentMessageNo IS NULL OR ParentMessageNo <> MessageNo)
@@ -131,20 +130,20 @@ CREATE TABLE dbo.ReactionType (
     Code nvarchar(80) COLLATE Latin1_General_100_BIN2 NOT NULL PRIMARY KEY
 );
 CREATE TABLE dbo.ReactsWith (
-    ServerID int NOT NULL, ChannelNo int NOT NULL, MessageNo int NOT NULL, UserID int NOT NULL,
+    ServerID int NOT NULL, ChannelNo int NOT NULL, MessageNo int NOT NULL,
+    UserID int NOT NULL REFERENCES dbo.[User](UserID),
     Code nvarchar(80) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES dbo.ReactionType(Code),
     ReactedAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
     PRIMARY KEY (ServerID, ChannelNo, MessageNo, UserID, Code),
-    FOREIGN KEY (ServerID, ChannelNo, MessageNo) REFERENCES dbo.[Message](ServerID, ChannelNo, MessageNo),
-    FOREIGN KEY (ServerID, UserID) REFERENCES dbo.Joins(ServerID, UserID)
+    FOREIGN KEY (ServerID, ChannelNo, MessageNo) REFERENCES dbo.[Message](ServerID, ChannelNo, MessageNo)
 );
 CREATE TABLE dbo.Invitation (
     InviteCode varchar(64) PRIMARY KEY,
-    ServerID int NOT NULL, UserID int NOT NULL,
+    ServerID int NOT NULL REFERENCES dbo.[Server](ServerID),
+    UserID int NOT NULL REFERENCES dbo.[User](UserID),
     CreatedAt datetime2(7) NOT NULL DEFAULT SYSDATETIME(),
     ExpiresAt datetime2(7) NOT NULL, MaxUses int NOT NULL CHECK (MaxUses > 0),
-    CHECK (ExpiresAt > CreatedAt),
-    FOREIGN KEY (ServerID, UserID) REFERENCES dbo.Joins(ServerID, UserID)
+    CHECK (ExpiresAt > CreatedAt)
 );
 CREATE TABLE dbo.CustomEmoji (
     ServerID int NOT NULL REFERENCES dbo.[Server](ServerID), EmojiNo int NOT NULL,
@@ -262,6 +261,46 @@ BEGIN
 END
 GO
 
+-- Các FK khớp ERD; trigger này kiểm tra điều kiện thành viên của Hold role.
+CREATE TRIGGER dbo.HoldsRoleMembership ON dbo.HoldsRole AFTER INSERT, UPDATE AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (
+        SELECT 1 FROM inserted i
+        WHERE NOT EXISTS (
+            SELECT 1 FROM dbo.Joins j WITH (UPDLOCK,HOLDLOCK)
+            WHERE j.ServerID=i.ServerID AND j.UserID=i.UserID
+        )
+    ) THROW 51012, N'Người giữ role phải là thành viên của server đó.', 1;
+END
+GO
+
+CREATE TRIGGER dbo.ReactsWithMembership ON dbo.ReactsWith AFTER INSERT, UPDATE AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (
+        SELECT 1 FROM inserted i
+        WHERE NOT EXISTS (
+            SELECT 1 FROM dbo.Joins j WITH (UPDLOCK,HOLDLOCK)
+            WHERE j.ServerID=i.ServerID AND j.UserID=i.UserID
+        )
+    ) THROW 51013, N'Người thả reaction phải là thành viên của server đó.', 1;
+END
+GO
+
+CREATE TRIGGER dbo.InvitationMembership ON dbo.Invitation AFTER INSERT, UPDATE AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (
+        SELECT 1 FROM inserted i
+        WHERE NOT EXISTS (
+            SELECT 1 FROM dbo.Joins j WITH (UPDLOCK,HOLDLOCK)
+            WHERE j.ServerID=i.ServerID AND j.UserID=i.UserID
+        )
+    ) THROW 51014, N'Người tạo invitation phải là thành viên của server đó.', 1;
+END
+GO
+
 
 CREATE TRIGGER dbo.ServerDefaults ON dbo.[Server] AFTER INSERT, UPDATE AS
 BEGIN
@@ -296,6 +335,18 @@ GO
 CREATE TRIGGER dbo.MessageIntegrity ON dbo.[Message] AFTER INSERT, UPDATE AS
 BEGIN
     SET NOCOUNT ON;
+    IF EXISTS (
+        SELECT 1 FROM inserted i
+        JOIN dbo.Channel c ON c.ServerID=i.ServerID AND c.ChannelNo=i.ChannelNo
+        WHERE c.Kind NOT IN ('T','A')
+    ) THROW 51015, N'Chỉ text và announcement channel mới nhận tin nhắn.', 1;
+    IF EXISTS (
+        SELECT 1 FROM inserted i
+        WHERE NOT EXISTS (
+            SELECT 1 FROM dbo.Joins j WITH (UPDLOCK,HOLDLOCK)
+            WHERE j.ServerID=i.ServerID AND j.UserID=i.SenderID
+        )
+    ) THROW 51016, N'Tác giả tin nhắn phải là thành viên của server đó.', 1;
     IF EXISTS (
         SELECT 1 FROM deleted d
         WHERE NOT EXISTS (
